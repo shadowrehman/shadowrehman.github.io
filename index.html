@@ -1,1 +1,151 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextChat — Secure Messaging</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#111;line-height:1.6}h1{font-size:2.2em}h2{margin-top:32px}.tag{color:#555}ul{padding-left:20px}footer{margin-top:48px;color:#666;font-size:.9em}</style></head><body><h1>NextChat</h1><p class="tag">A secure, open messaging app — end-to-end encrypted chats, groups and calls.</p><h2>What it is</h2><p>NextChat is a WhatsApp-style messaging app built security-first: every message is end-to-end encrypted, only the sender and receiver can read it. It supports private chats, large groups, voice and video calls, file sharing and channels.</p><h2>Security first</h2><ul><li>End-to-end encryption on all private chats (MLS + X3DH ratchets, post-quantum key exchange)</li><li>Sealed-sender metadata protection and onion routing</li><li>Key transparency so contacts can verify each other's keys</li><li>Passkeys for sign-in — no passwords stored on any server</li><li>Open, audited cryptography — no security through obscurity</li></ul><h2>Status</h2><p>NextChat is in active development. The app is not published yet; this page is its home while the first release is being built and independently audited.</p><footer>NextChat — a non-commercial open project. Contact: via GitHub.</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextChat — Private messaging, in development</title>
+<meta name="description" content="NextChat is a private messenger in development: post-quantum end-to-end encryption built and tested in code, but not yet launched, not yet deployed, and not yet independently audited.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0f1e; color: #e6edf3; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.2rem; margin: 0 0 8px; }
+  h1 span { color: #00d4ff; }
+  h2 { font-size: 1.25rem; margin-top: 40px; border-top: 1px solid #1c2a44; padding-top: 24px; }
+  p.lead { font-size: 1.15rem; color: #aebdd1; }
+  ul { padding-left: 20px; }
+  li { margin: 8px 0; }
+  .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  .built { background: #123524; color: #7ee2a8; }
+  .partial { background: #3a2b00; color: #f2c94c; }
+  .notyet { background: #3a0d0d; color: #f2a0a0; }
+  .gate { background: #3a0d0d; border: 1px solid #7a2a2a; border-radius: 8px; padding: 16px 20px; margin-top: 24px; }
+  .gate strong { color: #f2a0a0; }
+  .honest { background: #131c2e; border: 1px solid #1c2a44; border-radius: 8px; padding: 16px 20px; margin-top: 32px; font-size: 0.95rem; color: #aebdd1; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1c2a44; vertical-align: top; }
+  th { color: #7d8ea6; font-weight: 600; }
+  footer { margin-top: 48px; font-size: 0.85rem; color: #7d8ea6; }
+  a { color: #00d4ff; }
+  code { font-size: 0.9em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Next<span>Chat</span></h1>
+  <p class="lead">Private messaging, built for Pakistan. Post-quantum
+  end-to-end encryption, keys that never leave your device, and no phone
+  number needed to join.</p>
+
+  <p><strong>Status: in development — not launched, not published, not
+  audited.</strong> This page is the project's home while the app is being
+  built and secured. There is no download link yet, and no server is live,
+  so nothing here works end to end today.</p>
+
+  <div class="gate">
+    <strong>Security gate: FAIL — not proven yet.</strong> The
+    Only-Our-App-Decrypts gate is the test that only our app can decrypt
+    a message. Its automated checks pass (decrypt-gate 6/6, below), but
+    the gate as a whole still fails: there is no live relay or server,
+    the Key Transparency log is code only and not deployed, the Tamarin
+    compromise-family proofs are unproven, one expected-peer pin is
+    missing from the handshake code, and there is no independent audit.
+    Until those land and the gate is re-audited, no claim that NextChat
+    is secure is a fact — it is work in progress. See
+    <a href="#not-yet">what is not true yet</a>.
+  </div>
+
+  <h2>What NextChat is</h2>
+  <p>A WhatsApp-style messenger built security-first: private chats,
+  groups, voice and video calls, file sharing, and public channels
+  (channels are public by design and labelled as not end-to-end
+  encrypted). Urdu and Roman Urdu first: voice notes, voice-to-text and
+  live translate run on-device only — chat text never leaves your phone.
+  The full app (all features, including calls) is built in code and
+  tested; it is not deployed anywhere yet.</p>
+
+  <h2>What is built and verified</h2>
+  <p>Every number below was actually run and passed on 1 Dec 2026
+  (Wave-3 verification chain re-run, security status v0.8.0). Nothing
+  here is a design target dressed up as a result.</p>
+  <table>
+    <tr><th>What</th><th>Evidence (1 Dec 2026)</th></tr>
+    <tr><td>Post-quantum E2EE core (ML-KEM-1024 + X25519 hybrid, Triple Ratchet, Cascade AEAD, envelope v0.2)</td><td>Rust <code>ncp_core</code> <strong>180/180 tests pass</strong></td></tr>
+    <tr><td>Flutter app — full test suite</td><td><strong>380/380 tests pass</strong>; <code>flutter analyze</code> 0 errors, 0 warnings (133 info-only lints)</td></tr>
+    <tr><td>Python unit + integration tests</td><td><strong>123 passed</strong>, 0 failed; chaos suite 12/12</td></tr>
+    <tr><td>Fuzzing (600&nbsp;s campaign)</td><td><strong>22,396,142 runs, 0 crashes</strong></td></tr>
+    <tr><td>Decrypt-gate (CI gate script, 6 legs)</td><td><strong>6/6 PASS</strong> — attack tests 19/19, no secrets in repo, no plaintext in logs, server-compromise simulation 17/17 (a full server dump yields zero readable messages)</td></tr>
+    <tr><td>Formal verification</td><td>ProVerif <strong>5/5 queries TRUE</strong>; Tamarin v1 handshake + lifecycle models <strong>23/23 verified</strong></td></tr>
+    <tr><td>Key Transparency log (code)</td><td><code>kt_server</code> <strong>9/9 tests</strong> — append-only Merkle log, signed checkpoints, inclusion proofs; <strong>not deployed</strong></td></tr>
+    <tr><td>Relay queue, onion routing, vault, RASP</td><td>relay queue 61/61; onion demo 30/30; vault WAL 16/16; RASP 24/24</td></tr>
+    <tr><td>Zero-knowledge backup restore</td><td>Restore drill <strong>100/100 byte-identical</strong>; backup without the key fails 4/4 (as designed). Unsent outbox messages are NOT backed up — a device wipe loses them.</td></tr>
+    <tr><td>Pre-audit findings (29 findings)</td><td><strong>21 PASS / 4 PARTIAL / 4 OPEN</strong></td></tr>
+  </table>
+
+  <h2 id="not-yet">What is NOT true yet</h2>
+  <p>Stated plainly, so nobody is misled:</p>
+  <ul>
+    <li><strong>Not audited.</strong> No independent cryptographic audit
+      exists. The audit package is ready; an auditor is still needed.
+      "Audited cryptography" would be false.</li>
+    <li><strong>Not deployed.</strong> No live relay, no live server, no
+      live auth service. Key Transparency is code only — no public log,
+      no monitors, no gossip. Until it is deployed, key-swap detection
+      still rests on users comparing safety numbers out of band.</li>
+    <li><strong>Not proven against a compromised server.</strong> The
+      Tamarin compromise-family proofs are unproven (the full-model run
+      ran out of memory on our machine — not falsified, but not proven).
+      The handshake code is also missing an expected-peer pin
+      (<code>respond()</code> accepts any self-consistent signature).</li>
+    <li><strong>Not "more secure than Signal".</strong> That is a design
+      goal, not a fact, and it stays a goal until an independent audit
+      says otherwise.</li>
+    <li><strong>Groups are capped at 500 members</strong> (server-enforced).
+      5,000 members was measured to fail (~34&nbsp;MB create commits),
+      so it is a future target, not a launch capability.</li>
+    <li><strong>No real two-endpoint call yet</strong>, and group calls are
+      not built (no free SFU exists). Call crypto (SFrame) is tested in
+      code; there is no live WebRTC transport behind it.</li>
+    <li><strong>Three dependency advisories are open</strong>
+      (crypto-bigint, curve25519-dalek, sharks — the last has no fix
+      available yet). A crypto lane for these is still pending.</li>
+    <li><strong>OS-level spyware limit:</strong> if a phone already has
+      OS-level spyware (screen + keyboard visible), no chat app —
+      WhatsApp, Signal, or NextChat — can fully protect against it.
+      NextChat protects what is inside the app, not the whole phone.</li>
+  </ul>
+
+  <div class="honest">
+    <strong>Honest statement.</strong> NextChat aims to exceed Signal's
+    security on paper. Its cryptography uses standard, vetted primitives
+    (ML-KEM, X25519, XChaCha20-Poly1305, AES-256-GCM) in a new
+    combination that has been built and tested in code but has not yet
+    been independently audited. Until an independent audit exists, no
+    comparison with Signal is a fact — it is a design goal.
+  </div>
+
+  <h2>Links</h2>
+  <ul>
+    <li>Source code: <a href="https://github.com/shadowrehman/nextchat">github.com/shadowrehman/nextchat</a> (private while in development)</li>
+    <li>Full security scoreboard: <a href="https://github.com/shadowrehman/nextchat/blob/main/docs/SECURITY_STATUS.md">docs/SECURITY_STATUS.md</a> (v0.8.0, 1 Dec 2026 — same private repo; published here on release)</li>
+    <li>Passkey domain (pending): <code>nextchat.is-a.dev</code> — subdomain request filed; it only goes live after the domain is approved and this page is verified live.</li>
+  </ul>
+
+  <h2>Also on this site</h2>
+  <ul>
+    <li><a href="https://shadowrehman.github.io/shadowbot/">Shadow Bot pairing page</a> — a separate project (WhatsApp bot pairing), hosted on the same Pages site. It is not part of NextChat.</li>
+  </ul>
+
+  <footer>
+    NextChat — built in the open, security first.<br>
+    Page last updated: 1 Dec 2026 (security status v0.8.0). Claims are
+    labelled BUILT / PARTIAL / NOT YET — a target is never presented as
+    shipped. This site also serves the passkey / app-link verification
+    files at <code>/.well-known/assetlinks.json</code> and
+    <code>/.well-known/apple-app-site-association</code> (placeholders
+    until the release signing key and iOS Team ID exist; passkeys fail
+    closed until then).
+  </footer>
+</main>
+</body>
+</html>
