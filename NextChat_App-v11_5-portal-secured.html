@@ -5630,7 +5630,22 @@ async function __ncLoadAccount() {
   } catch (e) { return null; }
 }
 
-function __ncHasAccount() { return !!__ncGetPinRecord(); }
+function __ncHasAccount() {
+  /* FIX 3 Dec 2026 (owner bug report): a bare PIN record is NOT a complete
+     account. An abandoned sign-up (PIN set at su-2, stuck before confirm)
+     writes a PIN record but never calls __ncSaveAccount, so no state envelope
+     (nextchat_state_v53) and no profile mirror (nextchat_profile_v52) exist.
+     The old check sent SIGN UP to sign-in on such a device. A complete
+     account exists only when the PIN record AND the saved account (state
+     envelope or profile mirror — both written only by __ncSaveAccount at
+     completion/restore) are present. */
+  if (!__ncGetPinRecord()) return false;
+  try {
+    if (localStorage.getItem(__NC_STATE_KEY)) return true;
+    if (localStorage.getItem(__NC_PROFILE_KEY)) return true;
+  } catch (e) {}
+  return false;
+}
 
 /* ---- Portal wipe (spec 7; no Account screen exists in this standalone
    portal file, so the function is defined for completeness and documented
@@ -5839,8 +5854,10 @@ function goScreen(id) {
 }
 
 function startSignup() {
-  /* Boot gate (spec 1 / 4C.1): a PIN record already on this device means an
-     account exists — sign-up is skipped entirely, the owner signs in. */
+  /* Boot gate (spec 1 / 4C.1): a COMPLETE account already on this device
+     means sign-up is skipped entirely, the owner signs in. (A bare PIN
+     record from an abandoned sign-up does not count — __ncHasAccount
+     requires the saved account too.) */
   if (__ncHasAccount()) {
     showToast("An account already exists on this device — sign in instead.");
     startSignin();
