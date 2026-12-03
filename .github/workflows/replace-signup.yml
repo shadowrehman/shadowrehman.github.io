@@ -1,0 +1,17 @@
+name: Replace signup file with LOGO-v2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move LOGO-v2 file to signup path
+        run: |
+          git config user.name "shadowrehman"
+          git config user.email "raoim3322@gmail.com"
+          git mv -f NextChat_App-v11_4-signup-LOGO-v2.html NextChat_App-v11_4-signup.html
+          git commit -m "Replace NextChat_App-v11_4-signup.html with LOGO-v2 build"
+          git push
