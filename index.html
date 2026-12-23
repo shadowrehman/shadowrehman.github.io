@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: mediastream:; font-src 'self' data:; connect-src 'self' blob: data: https://qjtidzwoparibzrdpetq.supabase.co http://127.0.0.1:* http://localhost:* https://cdn.jsdelivr.net https://storage.googleapis.com https://huggingface.co https://*.huggingface.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: mediastream:; font-src 'self' data:; connect-src 'self' blob: data: https://nextchat-relay.raoim3322.workers.dev wss://nextchat-relay.raoim3322.workers.dev https://qjtidzwoparibzrdpetq.supabase.co wss://qjtidzwoparibzrdpetq.supabase.co http://127.0.0.1:* http://localhost:* https://cdn.jsdelivr.net https://storage.googleapis.com https://huggingface.co https://*.huggingface.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
 <title>NextChat — Futuristic Privacy Portal</title>
 <meta name="theme-color" content="#0d9488" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -2407,7 +2407,7 @@ img.nc-media-render { cursor:pointer; }
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: max(14px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+  padding: max(30px, calc(env(safe-area-inset-top) + 18px)) 14px max(24px, env(safe-area-inset-bottom));
   gap: 14px;
 }
 #signupScreen .shell-col {
@@ -4421,7 +4421,7 @@ img.nc-media-render { cursor:pointer; }
       <a class="btn btn-block ripple-host" style="margin-top:10px;display:block;text-align:center;text-decoration:none;" href="https://shadowrehman.github.io/NextChat_App-v11_8_18-full.html" target="_blank" rel="noopener noreferrer">Open the live build (v11.8.18)</a>
     <button class="btn btn-block ripple-host" onclick="runSecurityCheck()">Run Security Diagnostics — relay &amp; device status</button>
   </div>
-  <div style="font-size:12.5px;line-height:1.9;margin-top:8px;">Links:<br><a href="https://qjtidzwoparibzrdpetq.supabase.co/health" target="_blank" rel="noopener noreferrer">Relay health status</a></div>
+  <div style="font-size:12.5px;line-height:1.9;margin-top:8px;">Links:<br><a href="https://nextchat-relay.raoim3322.workers.dev/health" target="_blank" rel="noopener noreferrer">Relay health status</a></div>
   <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">Everything about how NextChat works is on this screen and in Settings.</div>
 </div>
 <div class="glass-panel" style="font-size:12.6px;line-height:1.6;color:var(--text-soft);">NextChat v11.8.18 — messages go through the NextChat relay.</div>
@@ -4563,44 +4563,18 @@ img.nc-media-render { cursor:pointer; }
     <!-- TOP THEME & AMBIENCE CONTROL CARD -->
     <section class="theme-card" aria-label="Theme and language">
       <div class="theme-card-head">
-        <div class="theme-brand-tag">
-          <span class="live-pulse-dot"></span>
-          <span data-i18n="themeTitle">Theme &amp; Ambience</span>
-        </div>
-        <div class="top-controls">
-          <button class="ctrl-pill ripple-host" id="langTriggerBtn" type="button" onclick="__ncSuOpenLangPicker()" aria-label="Change language">
-            <span id="langTriggerLabel">English</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button class="ctrl-pill icon-only ripple-host" id="soundBtn" type="button" onclick="__ncSuToggleSound()" title="Sound FX" aria-label="Toggle Sound">
-            <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
-            <svg id="soundIconOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-          </button>
-        </div>
+        <button class="pill" id="ncw-su-btn-theme" type="button" aria-label="Theme and Ambience — open theme picker" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 9-2.2 9-6.5 0-1.7-1.3-2.5-3-2.5h-2.2c-1.2 0-2 .9-1.7 2 .3 1.1-.5 2-1.6 2H12"/></svg>
+          Theme &amp; Ambience
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button class="pill" id="ncw-su-btn-lang" type="button" aria-label="Language: English — open language list" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.6 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.6-3.6-9S9.6 5.5 12 3z"/></svg>
+          <span id="langTriggerLabel">English</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
       </div>
 
-      <div class="theme-grid" role="radiogroup" aria-label="Color theme">
-        <button class="theme-tile active ripple-host" type="button" data-theme-btn="obsidian" onclick="__ncSuSetTheme('obsidian')">
-          <span class="theme-orb orb-obsidian"></span>
-          <span class="theme-tile-name" data-i18n="thObsidian">Obsidian</span>
-          <span class="theme-dot"></span>
-        </button>
-        <button class="theme-tile ripple-host" type="button" data-theme-btn="light" onclick="__ncSuSetTheme('light')">
-          <span class="theme-orb orb-light"></span>
-          <span class="theme-tile-name" data-i18n="thLight">White Light</span>
-          <span class="theme-dot"></span>
-        </button>
-        <button class="theme-tile ripple-host" type="button" data-theme-btn="aurora" onclick="__ncSuSetTheme('aurora')">
-          <span class="theme-orb orb-aurora"></span>
-          <span class="theme-tile-name" data-i18n="thAurora">Cyber Aurora</span>
-          <span class="theme-dot"></span>
-        </button>
-        <button class="theme-tile ripple-host" type="button" data-theme-btn="plasma" onclick="__ncSuSetTheme('plasma')">
-          <span class="theme-orb orb-plasma"></span>
-          <span class="theme-tile-name" data-i18n="thPlasma">Solar Plasma</span>
-          <span class="theme-dot"></span>
-        </button>
-      </div>
     </section>
 
     <!-- MAIN HOLOGRAPHIC PORTAL CARD -->
@@ -6406,26 +6380,88 @@ const NEXTCHAT_SERVER_BASE = (function () {
       window.__ncRelayOverrideBlocked = q;
     }
   } catch (e) {}
-  return "https://qjtidzwoparibzrdpetq.supabase.co/functions/v1/relay";
+  return "https://nextchat-relay.raoim3322.workers.dev";
 })();
 /* v11.8.18 (CZ43): pin relay execution to Mumbai (ap-south-1) —
    same region as the relay DB, closest to Pakistan users. Edge
    functions otherwise run near the caller and pay cross-region
    DB roundtrips on every request. */
-(function __ncRegionPin() {
+const NEXTCHAT_RELAY_FALLBACK = "https://qjtidzwoparibzrdpetq.supabase.co/functions/v1/relay";
+/* g56 (23 Dec 2026): Cloudflare relay PRIMARY, Supabase FALLBACK
+   (owner: CF never errored). Same Turso store both hosts, KT cannot
+   fork. Wrapper: a primary request that REJECTS (network failure or
+   primary timeout) retries ONCE on the fallback with x-region
+   ap-south-1 (Mumbai pin, fallback-only; CF ignores x-region).
+   An HTTP response to a POST is NEVER retried (single-use auth
+   nonce: a processed request replayed on the shared nonce store =
+   401). GET may also retry on 502/503/504. Primary timeout ~4 s,
+   with carve-outs: signed POST 10 s (nonce-replay risk above),
+   long-poll /q/?timeout_secs=N -> (N+4) s (the wait is intentional;
+   caller budget is N+10 s so the fallback still fits), media fetch
+   15 s (large blob). Caller-initiated abort never falls back.
+   Only the exact production CF host falls back: a loopback ?relay=
+   override stays loopback. Route diagnostic for support/proof:
+   window.__ncLastRelayRoute = "primary" | "fallback". */
+(function __ncRelayFallback() {
   try {
     var __origFetch = window.fetch;
+    var __PRIMARY = "https://nextchat-relay.raoim3322.workers.dev";
+    window.__ncLastRelayRoute = "primary";
     window.fetch = function (input, init) {
-      try {
-        var __u = typeof input === "string" ? input : (input && input.url) || "";
-        if (__u.indexOf(NEXTCHAT_SERVER_BASE) === 0) {
-          init = init || {};
-          var __h = new Headers(init.headers || (input && input.headers) || {});
-          if (!__h.has("x-region")) __h.set("x-region", "ap-south-1");
-          init.headers = __h;
+      var __u = "";
+      try { __u = typeof input === "string" ? input : (input && input.url) || ""; } catch (e) {}
+      if (__u.indexOf(__PRIMARY) !== 0) return __origFetch.call(window, input, init);
+      init = init || {};
+      var __method = String(init.method || (input && input.method) || "GET").toUpperCase();
+      var __path = __u.slice(__PRIMARY.length);
+      var __headers = new Headers(init.headers || (input && input.headers) || {});
+      var __signed = __headers.has("x-nc-auth-nonce") ||
+        (typeof init.body === "string" && init.body.indexOf("auth_nonce") >= 0);
+      var __timeoutMs = 4000;
+      var __poll = __path.match(/^\/q\/[^?]*\?[^#]*timeout_secs=(\d+)/);
+      if (__poll && Number(__poll[1]) > 0) __timeoutMs = (Number(__poll[1]) + 4) * 1000;
+      else if (__path.indexOf("/v1/media/fetch/") === 0) __timeoutMs = 15000;
+      else if (__method === "POST" && __signed) __timeoutMs = 10000;
+      var __callerSignal = init.signal || (input && input.signal) || null;
+      var __ctl = new AbortController();
+      var __timedOut = false;
+      var __to = setTimeout(function () { __timedOut = true; try { __ctl.abort(); } catch (e) {} }, __timeoutMs);
+      var __onCallerAbort = function () { try { __ctl.abort(); } catch (e) {} };
+      if (__callerSignal) {
+        if (__callerSignal.aborted) { clearTimeout(__to); return __origFetch.call(window, input, init); }
+        try { __callerSignal.addEventListener("abort", __onCallerAbort, { once: true }); } catch (e) {}
+      }
+      var __primaryInit = Object.assign({}, init, { headers: __headers, signal: __ctl.signal });
+      /* Request-object input: clone before first send so the body can
+         be re-sent on fallback; string+init bodies are reusable. */
+      var __retryInput = null;
+      try { if (typeof input !== "string" && input && input.clone) __retryInput = input.clone(); } catch (e) {}
+      function __fallback() {
+        window.__ncLastRelayRoute = "fallback";
+        var __fh = new Headers(__headers);
+        if (!__fh.has("x-region")) __fh.set("x-region", "ap-south-1");
+        var __fInit = Object.assign({}, init, { headers: __fh });
+        if (__callerSignal) __fInit.signal = __callerSignal; else delete __fInit.signal;
+        if (__retryInput && init.body === undefined && !init.method) {
+          try { return __origFetch.call(window, new Request(NEXTCHAT_RELAY_FALLBACK + __path, __retryInput), __fInit); }
+          catch (e) { /* fall through to plain URL+init */ }
         }
-      } catch (e) {}
-      return __origFetch.call(window, input, init);
+        return __origFetch.call(window, NEXTCHAT_RELAY_FALLBACK + __path, __fInit);
+      }
+      function __cleanup() {
+        clearTimeout(__to);
+        if (__callerSignal) { try { __callerSignal.removeEventListener("abort", __onCallerAbort); } catch (e) {} }
+      }
+      return __origFetch.call(window, input, __primaryInit).then(function (__r) {
+        __cleanup();
+        if (__method === "GET" && (__r.status === 502 || __r.status === 503 || __r.status === 504)) return __fallback();
+        window.__ncLastRelayRoute = "primary";
+        return __r;
+      }, function (__err) {
+        __cleanup();
+        if (__callerSignal && __callerSignal.aborted && !__timedOut) throw __err;
+        return __fallback();
+      });
     };
   } catch (e) {}
 })();
@@ -11595,7 +11631,7 @@ async function __ncEd25519VerifyPure(vkRaw32, msgBytes, sigBytes) {
    Full KT enforcement beyond this (rejecting v1 outright) must wait
    until the lane-A relay is deployed and publishing v2 checkpoints,
    or every proof against the live relay breaks. */
-const __NC_KT_PROD_HOSTS = ["qjtidzwoparibzrdpetq.supabase.co", "qjtidzwoparibzrdpetq.supabase.co"]; /* A5: production hosts hard-pin the operator VK; TOFU only elsewhere */
+const __NC_KT_PROD_HOSTS = ["qjtidzwoparibzrdpetq.supabase.co", "nextchat-relay.raoim3322.workers.dev"]; /* A5: production hosts hard-pin the operator VK; TOFU only elsewhere */
 function __ncKtIsProdHost(h) { return __NC_KT_PROD_HOSTS.indexOf(String(h || "").toLowerCase()) >= 0; }
 /* __NC_LANE_G_KT_BEGIN */
 function __ncKtCanonicalCheckpointV1(cp) {
@@ -31975,6 +32011,22 @@ function __ncMediaUpload(ctBytes, onProgress, fileKey) {
             { method: "POST", path: "/v1/media/upload", query: __upQuery, extraHashHex: __bodyHash });
         }
       } catch (e) {}
+      /* g56: media upload XHR bypasses the fetch wrapper — one
+         fallback retry on network error (same signed headers). */
+      var __sendUpload = function (url, isFallback) {
+        xhr.open("POST", url, true);
+        xhr.setRequestHeader("Content-Type", "application/octet-stream");
+        Object.keys(__upHeaders).forEach(function (k) { xhr.setRequestHeader(k, __upHeaders[k]); });
+        if (isFallback) xhr.setRequestHeader("x-region", "ap-south-1");
+        xhr.send(ctBytes);
+      };
+      xhr.__ncFallback = function () {
+        if (typeof NEXTCHAT_RELAY_FALLBACK === "string" && __url.indexOf("https://nextchat-relay.raoim3322.workers.dev") === 0) {
+          __sendUpload(NEXTCHAT_RELAY_FALLBACK + __url.slice("https://nextchat-relay.raoim3322.workers.dev".length), true);
+          return true;
+        }
+        return false;
+      };
       xhr.open("POST", __url, true);
       /* v11.8.18 (BW): headers only exist after open() — setting
          them before (the old order) threw InvalidStateError and
@@ -31998,7 +32050,11 @@ function __ncMediaUpload(ctBytes, onProgress, fileKey) {
       if (xhr.status === 501 || xhr.status === 503) { reject(new Error("media storage is not set up on the relay yet")); return; }
       reject(new Error((j && j.error) ? String(j.error) : ("upload failed (HTTP " + xhr.status + ")")));
     };
-    xhr.onerror = function () { reject(new Error("could not reach the relay")); };
+    var __upFellBack = false;
+    xhr.onerror = function () {
+      if (!__upFellBack && typeof xhr.__ncFallback === "function" && xhr.__ncFallback()) { __upFellBack = true; return; }
+      reject(new Error("could not reach the relay"));
+    };
     xhr.ontimeout = function () { reject(new Error("upload timed out — check your connection and try again")); };
   });
 }
@@ -40653,7 +40709,16 @@ window.__ncVaultChangePin = function () {
   .no-lang{padding:22px 10px;text-align:center;color:var(--muted);font-weight:700;font-size:14px}
 
   /* ================= Responsive ================= */
-  @media (min-width:640px){
+  
+/* g57 centering: balanced both sides, never left-shifted */
+#ncwRoot .shell{justify-content:center;align-items:center}
+#ncwRoot .panel{margin-left:auto;margin-right:auto}
+#ncwRoot .fit{margin-left:auto;margin-right:auto;transform-origin:top center;width:100%;max-width:600px}
+#ncwRoot .topbar,#ncwRoot .hero,#ncwRoot .chips,#ncwRoot .actions,#ncwRoot footer{width:100%;margin-left:auto;margin-right:auto}
+#ncwRoot .hero{text-align:center}
+#ncwRoot .emblem,#ncwRoot .eyebrow,#ncwRoot .subtext,#ncwRoot .honest{margin-left:auto;margin-right:auto}
+#ncwRoot .restore{margin-left:auto;margin-right:auto}
+@media (min-width:640px){
     .shell{padding:22px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .panel{border-radius:42px}
     .fit{padding:22px 36px 20px}
@@ -40719,6 +40784,61 @@ window.__ncVaultChangePin = function () {
 #ncwGlobalBar .pill{min-height:45px;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1px solid rgba(148,178,255,.16);background:rgba(15,20,36,.72);color:#f3f6ff;font-size:13.5px;font-weight:800;white-space:nowrap;backdrop-filter:blur(12px);cursor:pointer;font-family:"Manrope",system-ui,sans-serif}
 #ncwGlobalBar .pill svg{width:18px;height:18px;color:#22d3ee}
 #ncwGlobalBar .pill .chev{width:14px;height:14px;color:#7e8cab}
+</style>
+
+
+<style id="ncw-g59-auth-pills">
+/* g59 owner 23 Dec: auth top buttons = Screen 0 pills, nothing else changed */
+#signupScreen .theme-card-head .pill{min-height:42px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-tile);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);transition:background .25s,border-color .25s,transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
+#signupScreen .theme-card-head .pill:hover{background:var(--surface-tile-hover);border-color:var(--border-strong);transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.45),0 14px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+#signupScreen .theme-card-head .pill:active{transform:translateY(3px) scale(.98);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+#signupScreen .theme-card-head .pill svg{width:16px;height:16px;flex:none;color:var(--accent-2)}
+#signupScreen .theme-card-head .pill .chev{width:14px;height:14px;color:var(--text-muted);transition:transform .3s}
+#signupScreen .theme-card-head .pill:hover .chev{transform:translateY(2px)}
+@media (max-width:380px){#signupScreen .theme-card-head .pill{padding:8px 10px;gap:5px}}
+</style>
+<style id="ncw-g57-responsive">
+/* g57 owner 23 Dec: Screen 0 fits ONE phone viewport, zero scroll.
+   Scope: welcome/signup only; chat/main interface untouched. */
+html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dvh;overflow:hidden!important;overscroll-behavior:none}
+#ncwRoot.ncw-welcome-on{height:100dvh;overflow:hidden}
+#ncwRoot .shell{height:100dvh;max-height:100dvh;padding:max(22px,calc(env(safe-area-inset-top,0px) + 14px)) 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:hidden}
+#ncwRoot .panel{height:100%;max-height:100%;overflow:hidden}
+#ncwRoot .fit{height:100%;min-height:0;padding:clamp(8px,1.4dvh,16px) clamp(12px,4vw,20px) clamp(6px,1dvh,12px);overflow:hidden;justify-content:flex-start}
+#ncwRoot .spacer{flex:1 1 0;min-height:0}
+#ncwRoot .pill{min-height:42px;padding:8px 12px;font-size:12.5px;gap:6px}
+#ncwRoot .pill svg{width:16px;height:16px}
+#ncwRoot .hero{padding-top:clamp(2px,.8dvh,10px)}
+#ncwRoot .emblem{width:clamp(52px,9.5dvh,88px);height:clamp(52px,9.5dvh,88px)}
+#ncwRoot .eyebrow{margin-top:clamp(5px,1dvh,11px);padding:4px 11px;font-size:9.5px}
+#ncwRoot h1{margin-top:clamp(5px,1dvh,10px);font-size:clamp(24px,min(4.8dvh,9.2vw),42px);line-height:1.06}
+#ncwRoot .subtext{margin-top:clamp(5px,1dvh,9px);font-size:clamp(13px,1.9dvh,15.5px);line-height:1.42}
+#ncwRoot .honest{margin-top:clamp(7px,1.2dvh,12px);padding:8px 11px;font-size:clamp(11px,1.55dvh,12.5px);line-height:1.45;border-radius:15px}
+#ncwRoot .chips{margin-top:clamp(7px,1.2dvh,12px);gap:7px}
+#ncwRoot .chip{padding:7px 4px 6px;border-radius:16px}
+#ncwRoot .chip .ic{width:clamp(26px,4dvh,34px);height:clamp(26px,4dvh,34px);margin-bottom:4px}
+#ncwRoot .chip b{font-size:clamp(11px,1.6dvh,13px)}
+#ncwRoot .chip span{font-size:clamp(9px,1.3dvh,10.5px);margin-top:2px}
+#ncwRoot .actions{margin-top:clamp(8px,1.4dvh,14px);gap:8px}
+#ncwRoot .cta{min-height:clamp(52px,7.4dvh,66px);padding:8px 12px;border-radius:22px;gap:10px}
+#ncwRoot .cta .badge{width:clamp(36px,5.4dvh,44px);height:clamp(36px,5.4dvh,44px)}
+#ncwRoot .cta .tx b{font-size:clamp(14px,min(2dvh,4vw),16.5px)}
+#ncwRoot .cta .tx span{font-size:clamp(10.5px,min(1.5dvh,3vw),12px);margin-top:2px;line-height:1.35}
+#ncwRoot .restore{min-height:42px;padding:8px 16px;font-size:13.5px}
+#ncwRoot footer{margin-top:clamp(5px,1dvh,10px);padding-top:clamp(5px,.9dvh,9px);font-size:8.5px;line-height:1.6}
+@media (max-height:700px){
+ #ncwRoot .emblem{width:50px;height:50px}
+ #ncwRoot h1{font-size:clamp(23px,7.6vw,30px)}
+ #ncwRoot .honest{font-size:10.8px;padding:7px 10px}
+ #ncwRoot .chip .ic{width:25px;height:25px}
+ #ncwRoot .cta{min-height:50px}
+ #ncwRoot .restore{min-height:40px}
+}
+@media (min-width:640px){
+ #ncwRoot .fit{padding:18px 36px 14px}
+ #ncwRoot .emblem{width:clamp(72px,11dvh,100px);height:clamp(72px,11dvh,100px)}
+ #ncwRoot h1{font-size:clamp(34px,min(5.6dvh,6vw),48px)}
+}
 </style>
 <div id="ncwRoot" data-theme="obsidian">
 
@@ -40902,7 +41022,8 @@ function applyTheme(name,silent){
   if(typeof setTheme==="function")try{setTheme(name==="white"?"light":"dark",true);}catch(e){}
 }
 function openSheet(id){var el=document.getElementById(id);if(!el)return;el.hidden=false;
-  requestAnimationFrame(function(){el.classList.add("open");});}
+  requestAnimationFrame(function(){el.classList.add("open");});
+  setTimeout(function(){if(!el.hidden)el.classList.add("open");},60);}
 function closeSheet(el){el.classList.remove("open");setTimeout(function(){el.hidden=true;},340);}
 root.querySelectorAll(".scrim").forEach(function(scrim){
   scrim.addEventListener("click",function(e){if(e.target===scrim)closeSheet(scrim);});
@@ -40915,6 +41036,8 @@ function bindThemeBtn(btn){if(btn)btn.addEventListener("click",function(){openSh
 function bindLangBtn(btn){if(btn)btn.addEventListener("click",function(){openSheet("ncw-scrim-lang");renderLangs("");});}
 bindThemeBtn(document.getElementById("ncw-btn-theme"));
 bindLangBtn(document.getElementById("ncw-btn-lang"));
+bindThemeBtn(document.getElementById("ncw-su-btn-theme"));
+bindLangBtn(document.getElementById("ncw-su-btn-lang"));
 bindThemeBtn(document.getElementById("ncw-g-btn-theme"));
 bindLangBtn(document.getElementById("ncw-g-btn-lang"));
 root.querySelectorAll("[data-theme-choice]").forEach(function(o){
@@ -40925,7 +41048,7 @@ var LANGS=(typeof __ncSuLanguages!=="undefined"&&__ncSuLanguages.length)?__ncSuL
   [{code:"en",native:"English",en:"English"},{code:"ur",native:"اردو",en:"Urdu"}];
 var curLang="en";try{curLang=localStorage.getItem("nextchat_signup_lang")||"en";}catch(e){}
 function langLabel(){var l=LANGS.find(function(x){return x.code===curLang;})||LANGS[0];
-  ["ncw-lang-label","ncw-g-lang-label"].forEach(function(id){
+  ["ncw-lang-label","ncw-g-lang-label","langTriggerLabel"].forEach(function(id){
     var el=document.getElementById(id);if(el)el.textContent=l.native;});}
 function applyLang(code){curLang=code;
   try{localStorage.setItem("nextchat_signup_lang",code);}catch(e){}
@@ -40952,22 +41075,30 @@ root.querySelectorAll("[data-action]").forEach(function(btn){
   btn.addEventListener("click",function(){
     var a=btn.getAttribute("data-action");
     document.dispatchEvent(new CustomEvent("nextchat:action",{detail:{action:a}}));
+    /* g58: welcome actions must run inside the ORIGINAL signup overlay —
+       if it is not open (existing account underneath), open it first so
+       signup/signin/restore show their original screens, never the account */
+    var _suEl=document.getElementById("signupScreen");
+    if(_suEl&&!_suEl.classList.contains("open")&&typeof __ncShowSignup==="function")__ncShowSignup();
     if(a==="signup"&&typeof __ncSuStartSignup==="function")__ncSuStartSignup();
     else if(a==="signin"&&typeof __ncSignupShowSignin==="function")__ncSignupShowSignin();
     else if(a==="restore"&&typeof __ncSignupRestoreFile==="function")__ncSignupRestoreFile();
   });});
 /* fit: scale down only if short screen */
 function fit(){var f=document.getElementById("ncw-fit");if(!f)return;
-  f.style.transform="";var need=f.scrollHeight,have=f.clientHeight;
-  if(need>have&&have>0)f.style.transform="scale("+(have/need)+")";}
+  f.style.transform="";f.style.width="";f.style.height="";
+  var need=f.scrollHeight,have=f.clientHeight;
+  if(need>have+1&&have>0){var sc=have/need;f.style.width=(100/sc)+"%";f.style.height=(100/sc)+"%";f.style.transform="scale("+sc+")";}}
 window.addEventListener("resize",fit);window.addEventListener("orientationchange",fit);
 /* visibility: owner welcome only on Screen 0; global pills everywhere else */
 function sync(){
   var su=document.getElementById("signupScreen"), w=document.getElementById("scr-welcome");
-  var suOpen=su&&(su.classList.contains("open")||getComputedStyle(su).display!=="none");
+  var suOpen=!!(su&&su.classList.contains("open")); /* g58: overlay-screen is display:flex even when closed (opacity 0) — display check made welcome overlay sit over the logged-in account; tapping Sign up hid welcome and revealed account directly */
   var onWelcome=!!(suOpen&&w&&w.classList.contains("active"));
   if(root.classList.contains("ncw-hidden")===onWelcome)root.classList.toggle("ncw-hidden",!onWelcome);
   if(root.classList.contains("ncw-welcome-on")!==onWelcome)root.classList.toggle("ncw-welcome-on",onWelcome);
+  /* owner 23 Dec: main app interface unchanged — global pills only on signup/auth screens */
+  if(bar)bar.style.display="none"; /* g58 owner: only Screen 0 replaced — original signup screens exactly as before, no added global pills overlapping them */
   if(onWelcome)fit();
 }
 var _su=document.getElementById("signupScreen"),_w=document.getElementById("scr-welcome");
