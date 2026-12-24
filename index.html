@@ -41517,5 +41517,71 @@ setTimeout(function(){lockGuard();callGuard();headerGuard()},300);setInterval(fu
 window.__ncG67={lockGuard:lockGuard,callGuard:callGuard,headerGuard:headerGuard,stripRawComments:stripRawComments,fmtClock:window.__ncFmtClockG67};
 })();
 </script>
+
+<style id="nc-g68-css">
+/* g68 FPS: animation stays, expensive paint goes */
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+canvas#auroraCanvas,canvas#particleCanvas{display:none!important}
+.msg-row,.chat-row,.message,.nc-msg{content-visibility:auto;contain-intrinsic-size:auto 72px}
+#callScreen.open{position:fixed!important;inset:0!important;z-index:99990!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+#callScreen.open .call-dock,#callScreen.open .call-btn{pointer-events:auto!important;visibility:visible!important;opacity:1!important}
+#callScreen.open .call-btn.end{position:relative;z-index:99991}
+</style>
+<script id="nc-g68">
+(function(){"use strict";if(window.__NC_G68)return;window.__NC_G68=true;
+var lastSync={},lastGroup=0,callOpenAt=0;
+function chats(){try{return (typeof getChats==="function"?getChats():(typeof realChats!=="undefined"?realChats:[]))||[]}catch(e){return[]}}
+/* 1 incoming decrypt: pending/undecryptable DM -> throttled instant resync (heal path), stale placeholder sweep */
+function decryptSweep(){try{var now=Date.now();chats().forEach(function(c){if(!c)return;
+  var pend=c.pendingDecrypt||Object.keys(c.__ncPendingCounted||{}).length||(c.messages||[]).some(function(m){return m&&m.undecryptable});
+  if(pend&&c.isRelay&&c.username&&typeof __ncRelaySyncChat==="function"){
+    var u=String(c.username).toLowerCase();
+    if(now-(lastSync[u]||0)>8000){lastSync[u]=now;try{var p=__ncRelaySyncChat(u,{instant:true});if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  }
+  if(!pend&&typeof __ncSweepStalePlaceholders==="function"){try{__ncSweepStalePlaceholders(c)}catch(e){}}
+})}catch(e){}}
+/* 4 group partial: pending group envelopes -> sync all + retry, throttled */
+function groupSweep(){try{var now=Date.now();if(now-lastGroup<15000)return;
+  var has=chats().some(function(c){return c&&(c.isGroup||c.group_id)&&(c.pendingDecrypt||(c.messages||[]).some(function(m){return m&&m.undecryptable}))});
+  if(!has)return;lastGroup=now;
+  if(typeof __ncGroupSyncAllNow==="function"){try{var p=__ncGroupSyncAllNow();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  else if(typeof __ncGroupSyncAll==="function"){try{var q=__ncGroupSyncAll();if(q&&q.catch)q.catch(function(){})}catch(e){}}
+}catch(e){}}
+/* 2 call screen freeze: open screen must be visible/tappable, End always works, stuck-connecting note */
+function callGuard(){try{var el=document.getElementById("callScreen");if(!el)return;
+  if(el.classList.contains("open")){
+    if(!callOpenAt)callOpenAt=Date.now();
+    el.removeAttribute("inert");el.style.pointerEvents="auto";el.style.visibility="visible";el.style.opacity="1";
+    el.querySelectorAll(".call-dock,.call-btn,button").forEach(function(b){b.removeAttribute("inert");b.style.pointerEvents="auto";b.disabled=false});
+    var t=document.getElementById("callTimer"),note=document.getElementById("callStatusNote");
+    if(t&&note&&/connecting|calling/i.test(t.textContent||"")&&Date.now()-callOpenAt>45000&&!note.textContent){
+      note.textContent="Still connecting — check connection, or tap End Call to retry.";}
+  }else callOpenAt=0;
+}catch(e){}}
+document.addEventListener("click",function(ev){try{
+  var b=ev.target&&ev.target.closest?ev.target.closest("#callScreen .call-btn.end,#incomingDeclineBtn"):null;
+  if(b&&typeof endCall==="function"){/* ensure end works even if inline handler frozen */setTimeout(function(){var el=document.getElementById("callScreen");if(el&&el.classList.contains("open")){try{endCall()}catch(e){el.classList.remove("open")}}},350)}
+}catch(e){}},true);
+/* 3 code comment leak: strip raw comment text anywhere rendered, incl call log */
+var leakRe=/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g;
+function stripLeaks(root){try{if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,hit=[];
+  while(n=w.nextNode()){if(n.nodeValue&&(n.nodeValue.indexOf("/*")>=0||n.nodeValue.indexOf("<!--")>=0))hit.push(n)}
+  hit.forEach(function(n){n.nodeValue=n.nodeValue.replace(leakRe,"").replace(/^\s*\/\*.*$/,"").trim()});
+}catch(e){}}
+var stripQueued=false;
+function queueStrip(){if(stripQueued)return;stripQueued=true;requestAnimationFrame(function(){stripQueued=false;stripLeaks(document.body)})}
+/* 5 FPS: stop decorative canvases, keep UI animation */
+function fpsGuard(){try{["__ncSuAuroraStop"].forEach(function(k){if(typeof window[k]==="function")window[k]()});
+  document.querySelectorAll("canvas#auroraCanvas,canvas#particleCanvas").forEach(function(c){c.style.display="none"})}catch(e){}}
+try{var mo=new MutationObserver(function(){callGuard();queueStrip()});
+  mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]})}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){decryptSweep();groupSweep();callGuard();fpsGuard();stripLeaks(document.body)});
+window.addEventListener("online",function(){decryptSweep();groupSweep()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden){decryptSweep();groupSweep();callGuard()}});
+setTimeout(function(){decryptSweep();groupSweep();callGuard();fpsGuard()},600);
+setInterval(function(){decryptSweep();groupSweep();callGuard()},10000);
+window.__ncG68={decryptSweep:decryptSweep,groupSweep:groupSweep,callGuard:callGuard,stripLeaks:stripLeaks,fpsGuard:fpsGuard};
+})();
+</script>
 </body>
 </html>
