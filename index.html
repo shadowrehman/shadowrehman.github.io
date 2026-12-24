@@ -3690,7 +3690,7 @@ img.nc-media-render { cursor:pointer; }
 </style>
 </head>
 <body>
-<!-- g62 boot: owner welcome block moved to front (was at EOF) -->
+
 <style>
 #ncwRoot{
 
@@ -4260,7 +4260,7 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
   <div class="panel" id="ncw-panel">
     <div class="fit" id="ncw-fit">
 
-      <!-- Top bar -->
+      
       <div class="topbar rise d1">
         <button class="pill" id="ncw-btn-theme" type="button" aria-label="Theme and Ambience — open theme picker" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 9-2.2 9-6.5 0-1.7-1.3-2.5-3-2.5h-2.2c-1.2 0-2 .9-1.7 2 .3 1.1-.5 2-1.6 2H12"/></svg>
@@ -4276,7 +4276,7 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
 
       <div class="spacer"></div>
 
-      <!-- Hero -->
+      
       <div class="hero">
         <div class="emblem rise d2">
           <div class="core">
@@ -4295,7 +4295,7 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
         </div>
       </div>
 
-      <!-- Trust chips -->
+      
       <div class="chips rise d5" role="list" aria-label="NextChat trust points">
         <div class="chip" role="listitem" aria-label="No Phone — Zero SIM ID">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M4 4l16 16"/></svg></div>
@@ -4311,9 +4311,7 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
         </div>
       </div>
 
-      <!-- Actions: front-page buttons only.
-           Hook your own system to the data-action values below,
-           or listen for the "nextchat:action" event on document. -->
+      
       <div class="actions rise d6">
         <button class="cta cta-primary" type="button" data-action="signup"
           aria-label="Sign up (new account). Create local identity and 24-word key (PIN optional later)">
@@ -4344,7 +4342,7 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
   </div>
 </main>
 
-<!-- Theme picker -->
+
 <div class="scrim" id="ncw-scrim-theme" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ncw-theme-title">
     <div class="grab" aria-hidden="true"></div>
@@ -4380,7 +4378,7 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
   </div>
 </div>
 
-<!-- Language list -->
+
 <div class="scrim" id="ncw-scrim-lang" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ncw-lang-title">
     <div class="grab" aria-hidden="true"></div>
@@ -4552,18 +4550,18 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
 </script>
 
 <div class="app-shell nc-shell-off" id="appShell">
-  <!-- Pure Radial-Gradient Ambient Orbs -->
+  
   <div class="ambient-bg" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Toast -->
+  
   <div class="toast" id="toast"></div>
   <div id="ncArrivalToast" class="nc-arrival-toast" style="display:none;"></div>
 
-  <!-- Floating Top Header -->
+  
   <header class="topbar">
     <div class="profile-pill glass-chrome ripple-host" id="profilePill" onclick="openProfileEditor()" title="Your profile — tap to view and edit">
       <div class="prism-ring" style="width:44px;height:44px;">
@@ -4593,7 +4591,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </div>
   </header>
 
-  <!-- Expandable Search Bar -->
+  
   <div class="search-wrap" id="searchWrap">
     <div class="search-inner glass-chrome">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -4603,10 +4601,10 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </div>
   </div>
 
-  <!-- Main Stage -->
+  
   <main class="main-stage">
 
-    <!-- TAB 1: CHATS -->
+    
     <section class="tab-pane active" id="tab-chats">
       <div class="filter-bar glass-chrome" id="filterBar">
         <div class="filter-glider" id="filterGlider"></div>
@@ -4620,13 +4618,13 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
       <div id="chatListContainer"></div>
     </section>
 
-    <!-- TAB 2: CALLS -->
+    
     <section class="tab-pane" id="tab-calls">
       <div class="section-head"><span data-i18n="recentCalls">Recent Calls</span></div>
       <div id="callListContainer"></div>
     </section>
 
-    <!-- TAB 3: SPACES (COMMUNITIES) -->
+    
     <section class="tab-pane" id="tab-communities">
       <div class="section-head" style="margin-top:4px;">
         <span data-i18n="commTitle">Spaces</span>
@@ -4635,15 +4633,15 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
       <div id="communityFeed"></div>
     </section>
 
-    <!-- TAB 4: SIMPLIFIED SETTINGS -->
+    
     <section class="tab-pane" id="tab-settings">
-      <!-- Real OLED Power-Saver Status Banner (visible only when Battery Saver is ON) -->
+      
       <div class="battery-banner">
         <span>⚡ Power Saver Active • OLED Dark, Medium Motion &amp; Low-GPU Glass</span>
         <button class="chip-btn" onclick="setBattery(false)">Turn Off</button>
       </div>
 
-      <!-- Profile Card -->
+      
       <div class="glass-panel ripple-host" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;" onclick="openProfileEditor()">
         <div style="display:flex;align-items:center;gap:12px;min-width:0;">
           <div class="prism-ring" style="width:48px;height:48px;cursor:pointer;" onclick="event.stopPropagation();openPhotoSheet()" title="Your photo — tap to change it">
@@ -4658,7 +4656,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
         <button class="btn" style="padding:7px 11px;" onclick="event.stopPropagation();openProfileEditor()">Edit</button>
       </div>
 
-      <!-- Appearance, Motion & Battery -->
+      
       <div class="section-head"><span data-i18n="headAppearance">Appearance &amp; Performance</span></div>
       <div class="glass-panel">
         <div class="setting-row clickable" onclick="openThemePicker()">
@@ -4703,7 +4701,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
         </div>
       </div>
 
-      <!-- Privacy & Security -->
+      
       <div class="section-head" id="ncPrivacySection"><span data-i18n="headPrivacy">Privacy &amp; Security</span></div>
       <div class="glass-panel">
         <div class="setting-row">
@@ -4848,10 +4846,10 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
         </div>
       </div>
 
-      <!-- Backup & Devices -->
+      
       <div class="section-head"><span data-i18n="headBackup">Backup &amp; Devices</span></div>
       <div class="glass-panel">
-        <!-- v11.8.17: Linked Devices row removed — this build is single-device; real sign-in devices live under Trusted devices in the Security Center. -->
+        
         <div class="setting-row">
           <div>
             <div class="s-title" data-i18n="setRecovery">Recovery Phrase</div>
@@ -4869,7 +4867,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
         </div>
       </div>
 
-      <!-- Security Center (v11.8.7) -->
+      
       <div class="section-head" id="ncSecurityCenterSection"><span>🛡️ Security Center</span></div>
       <div class="glass-panel" id="ncSecurityCenter">
         <div class="setting-row">
@@ -4953,7 +4951,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
         </div>
       </div>
 
-      <!-- Smart Features hub (Patch H): one home for every smart feature -->
+      
       <div class="section-head" id="ncSmartSection"><span>✨ Smart Features</span></div>
       <div class="glass-panel">
         <div class="setting-row">
@@ -4986,7 +4984,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
         </div>
       </div>
 
-      <!-- Vault, SOS & Notifications -->
+      
       <div class="section-head"><span data-i18n="vaultSosHead">Vault, SOS &amp; Alerts</span></div>
       <div class="glass-panel">
         <div class="setting-row">
@@ -5075,7 +5073,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
         </div>
       </div>
 
-      <!-- Dedicated About & App Guide -->
+      
       <div class="glass-panel ripple-host" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;" onclick="openAboutGuide()">
         <div style="display:flex;align-items:center;gap:12px;">
           <div style="width:42px;height:42px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0;">
@@ -5091,7 +5089,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </section>
   </main>
 
-  <!-- Floating Pill Bottom Dock (Custom Inline SVGs) -->
+  
   <div class="dock-wrap">
     <nav class="bottom-dock glass-chrome" id="bottomDock">
       <div class="dock-indicator" id="dockIndicator"></div>
@@ -5114,9 +5112,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </nav>
   </div>
 
-  <!-- ========================================================================
-       MODULAR FLOATING-ISLAND CHAT SCREEN
-       ======================================================================== -->
+  
   <div class="overlay-screen" id="chatScreen">
     <div class="ambient-bg" aria-hidden="true">
       <div class="orb orb-1"></div>
@@ -5152,7 +5148,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
       </button>
     </header>
 
-    <!-- v11: chips bar removed — Timer / Memory Only / Safety Code / Options now live in the Options menu and the details page, so the chat top stays clean: header, messages, composer. -->
+    
 
     <div class="chat-messages" id="chatMessages"></div>
 
@@ -5185,9 +5181,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </div>
   </div>
 
-  <!-- ========================================================================
-       CHAT DETAILS SCREEN (v5.8) — tap the name in the chat header
-       ======================================================================== -->
+  
   <div class="overlay-screen" id="detailsScreen">
     <header class="chat-islands-bar">
       <button class="pod-btn ripple-host" onclick="closeChatDetails()" aria-label="Back">
@@ -5200,9 +5194,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     <div class="main-stage" id="detailsBody" style="padding-bottom:128px;"></div>
   </div>
 
-  <!-- ========================================================================
-       DEDICATED ABOUT NEXTCHAT & APP GUIDE SCREEN
-       ======================================================================== -->
+  
   <div class="overlay-screen" id="aboutScreen">
     <div class="ambient-bg" aria-hidden="true">
       <div class="orb orb-1"></div>
@@ -5322,9 +5314,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </div>
   </div>
 
-  <!-- ========================================================================
-       HOLOGRAPHIC CALL OVERLAY
-       ======================================================================== -->
+  
   <div class="overlay-screen call-overlay" id="callScreen">
     <div>
       <span class="mini-tag tag-emerald" style="background:rgba(52,211,153,0.18);color:#6ee7b7;padding:5px 12px;font-size:11px;" data-i18n="e2eCall">Call</span>
@@ -5385,9 +5375,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </div>
   </div>
 
-  <!-- ========================================================================
-       INCOMING CALL (NextChat calls v1 — injected by build-calls-patch.py)
-       ======================================================================== -->
+  
   <div class="overlay-screen incoming-call-overlay" id="incomingCallScreen">
     <div class="incoming-call-card">
       <div class="incoming-call-avatar" id="incomingCallAvatar">?</div>
@@ -5405,9 +5393,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </div>
   </div>
 
-  <!-- ========================================================================
-       VAULT LOCK SCREEN
-       ======================================================================== -->
+  
   <div class="overlay-screen lock-overlay" id="lockScreen">
     <div style="width:62px;height:62px;border-radius:22px;background:rgba(45,212,191,0.16);border:1px solid rgba(45,212,191,0.38);display:grid;place-items:center;margin-bottom:14px;">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
@@ -5441,11 +5427,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
   </div>
 
 
-  <!-- v11.8.1 — FIRST-RUN SIGN-UP: the owner's Futuristic Privacy Portal
-       page, transplanted VERBATIM (markup + CSS + aurora + 48 languages +
-       Urdu RTL + step-nav + OTP card + pin-grids + 3-step sign-in) and
-       wired to v11.7's REAL relay email + Argon2id vault + BIP-39.
-       Only the secure wiring underneath differs from his page. -->
+  
   <div class="overlay-screen open" id="signupScreen" data-su-theme="obsidian" style="align-items:stretch;justify-content:flex-start;padding:0;overflow-y:auto;">
 <div class="bg-stage" aria-hidden="true">
   <canvas id="auroraCanvas"></canvas>
@@ -5454,7 +5436,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
 <main class="portal-wrap">
   <div class="shell-col">
 
-    <!-- TOP THEME & AMBIENCE CONTROL CARD -->
+    
     <section class="theme-card" aria-label="Theme and language">
       <div class="theme-card-head">
         <button class="pill" id="ncw-su-btn-theme" type="button" aria-label="Theme and Ambience — open theme picker" aria-haspopup="dialog">
@@ -5471,13 +5453,11 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
 
     </section>
 
-    <!-- MAIN HOLOGRAPHIC PORTAL CARD -->
+    
     <section class="holo-shell">
       <div class="holo-card" id="holoCard">
 
-        <!-- ================================================================
-             SCREEN 0: WELCOME (RESTORED PREVIOUS RICHER FIRST INTERFACE)
-             ================================================================ -->
+        
         <div class="screen active" id="scr-welcome">
           <div class="welcome-eyebrow-wrap stagger" style="--i:0">
             <div class="welcome-eyebrow">
@@ -5489,7 +5469,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           <div class="logo-stage stagger" style="--i:1" onclick="__ncSuLogoBurst(event)" title="NextChat">
             <div class="logo-halo"></div>
             <div class="logo-orbit-ring"></div>
-            <!-- Exact NextChat Shield-N Vector Logo (Zero SVG Filter Overhead) -->
+            
             <svg class="nc-logo-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NextChat Logo">
               <defs>
                 <linearGradient id="sqBg" x1="16" y1="12" x2="188" y2="192" gradientUnits="userSpaceOnUse">
@@ -5531,31 +5511,31 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
                 </radialGradient>
               </defs>
 
-              <!-- Midnight Squircle Body & Neon Perimeter -->
+              
               <rect x="7" y="7" width="186" height="186" rx="44" fill="url(#sqBg)"/>
               <rect x="7" y="7" width="186" height="186" rx="44" stroke="url(#sqStroke)" stroke-width="3.6"/>
 
-              <!-- Metallic Shield Crest -->
+              
               <path d="M52 43 L100 26 L154 45 C163 48.5 167 55 167 66 V95 C167 131 141 157 100 173 C77 164 60 151 50 137 L63 130 C72 142 84 152 100 159 C133 145 155 123 155 94 V67 C155 59 152 55 145 52.5 L100 37 L60 51 Z" fill="url(#shieldRim)" opacity="0.92"/>
 
-              <!-- Lower-Left Chat Bubble with Tail -->
+              
               <path d="M40 151 V113 C40 99 48 89 61 84 V111 C61 119 66 123 74 123 H76 L71 135 L87 123 H118 L127 132 H88 C70 132 55 140 40 151 Z" fill="url(#bubbleGrad)"/>
 
-              <!-- Right Vertical Wing of N -->
+              
               <path d="M132 52 C148 56 158 66 158 82 V117 C158 128 153 135 144 139 L132 126 V52 Z" fill="url(#nRight)"/>
               <path d="M132 102 C143 92 153 80 157 69 C158 73 158 77 158 82 V117 C158 125 155 131 149 136 L132 119 V102 Z" fill="#6d28d9" opacity="0.58"/>
 
-              <!-- Sweeping 3D Ribbon Diagonal of N -->
+              
               <path d="M40 100 V69 C40 49 56 41 72 49 C88 57 110 78 152 121 C157 126 156 136 148 140 C138 145 128 141 118 130 L85 95 C72 81 55 78 40 100 Z" fill="url(#nMain)"/>
-              <!-- Glossy Top Highlight on N Ribbon -->
+              
               <path d="M51 50 C60 46 70 49 82 59 L144 120 C140 119 134 116 128 110 L76 62 C67 54 58 51 51 50 Z" fill="#ffffff" opacity="0.55"/>
 
-              <!-- Three Animated Neon Chat Dots -->
+              
               <circle class="nc-dot nc-dot-1" cx="72" cy="109" r="5.6" fill="#22d3ee"/>
               <circle class="nc-dot nc-dot-2" cx="89" cy="109" r="5.6" fill="#38bdf8"/>
               <circle class="nc-dot nc-dot-3" cx="106" cy="109" r="5.6" fill="#c084fc"/>
 
-              <!-- Upper-Right Shield Lens Flare -->
+              
               <g class="nc-flare">
                 <circle cx="141" cy="42" r="14" fill="url(#flareGrad)"/>
                 <rect x="115" y="41.1" width="52" height="1.8" rx="0.9" fill="#e0f2fe" opacity="0.9"/>
@@ -5568,7 +5548,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           <p class="hero-sub stagger" style="--i:3" data-i18n="welcomeSub">Your chats stay on this device. No phone number. The NextChat relay is live.</p>
           <p class="stagger" style="--i:3;font-size:11.5px;color:var(--text-muted, #94a3b8);margin-top:6px;">Your account lives in this browser — it does not sync to other browsers. Keep your 24-word phrase safe, or export a backup from Settings to move it.</p>
 
-          <!-- 3-Column Casual Futuristic Feature Trio -->
+          
           <div class="feature-trio stagger" style="--i:4">
             <div class="feat-tile">
               <div class="feat-ico">
@@ -5593,7 +5573,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
             </div>
           </div>
 
-          <!-- Rich Two-Line Primary & Secondary Action Buttons -->
+          
           <div class="stagger" style="--i:5;display:flex;flex-direction:column;gap:10px;">
             <button class="btn btn-primary rich-cta ripple-host" type="button" onclick="__ncSuStartSignup()">
               <span class="rich-cta-left">
@@ -5622,7 +5602,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
             </button>
           </div>
 
-          <!-- Stacked Centered Pill Utility Actions -->
+          
           <div class="welcome-pills-stack stagger" style="--i:6">
             <button class="welcome-pill-btn ripple-host" type="button" onclick="__ncSignupRestoreFile()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -5631,9 +5611,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           </div>
         </div>
 
-        <!-- ================================================================
-             SIGN-UP STEP 1 / 3: DETAILS + EMAIL VERIFICATION CODE CARD
-             ================================================================ -->
+        
         <div class="screen" id="scr-su-1">
           <div class="step-nav">
             <button class="back-btn ripple-host" type="button" onclick="__ncSuGoScreen('scr-welcome')" aria-label="Back">
@@ -5683,7 +5661,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
             <div class="field-status" id="suEmailMsg"></div>
           </div>
 
-          <!-- EMAIL VERIFICATION CODE CARD -->
+          
           <div class="otp-card stagger" style="--i:6" id="suOtpCard">
             <div class="otp-card-top">
               <div style="min-width:0;">
@@ -5707,9 +5685,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           <button class="btn btn-primary ripple-host stagger" style="--i:7" id="su1NextBtn" type="button" disabled onclick="__ncSignupNextDetails()" data-i18n="btnContinue">Continue</button>
         </div>
 
-        <!-- ================================================================
-             SIGN-UP STEP 2 / 3: 24-WORD RECOVERY PHRASE
-             ================================================================ -->
+        
         <div class="screen" id="scr-su-3">
           <div class="step-nav">
             <button class="back-btn ripple-host" type="button" onclick="__ncSuGoScreen('scr-su-1')" aria-label="Back">
@@ -5737,9 +5713,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           <button class="btn btn-primary ripple-host stagger" style="--i:4" type="button" onclick="__ncSignupGoConfirm()" data-i18n="btnWroteDown">I wrote them down — Continue</button>
         </div>
 
-        <!-- ================================================================
-             SIGN-UP STEP 3 / 3: VERIFY PHRASE (24 WORDS COMPLETELY HIDDEN!)
-             ================================================================ -->
+        
         <div class="screen" id="scr-su-4">
           <div class="step-nav">
             <button class="back-btn ripple-host" type="button" onclick="__ncSuGoScreen('scr-su-3')" aria-label="Back">
@@ -5766,11 +5740,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           <button class="btn btn-primary ripple-host stagger" style="--i:3" type="button" id="suConfirmBtn" onclick="__ncSignupConfirmPhrase()" data-i18n="btnVerifyFinish">Verify &amp; Complete Setup</button>
         </div>
 
-        <!-- ================================================================
-             SIGN-UP STEP 4 / 4: PROFILE PHOTO (optional — Skip keeps the
-             generated avatar from your initials; the photo never leaves
-             this device — it is stored only in the encrypted local state)
-             ================================================================ -->
+        
         <div class="screen" id="scr-su-photo">
           <div class="step-nav">
             <button class="back-btn ripple-host" type="button" onclick="__ncSuGoScreen('scr-su-4')" aria-label="Back">
@@ -5816,9 +5786,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           </div>
         </div>
 
-        <!-- ================================================================
-             SIGN-UP COMPLETE
-             ================================================================ -->
+        
         <div class="screen" id="scr-su-done">
           <div class="success-emblem stagger" style="--i:0">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -5833,9 +5801,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           </div>
         </div>
 
-        <!-- ================================================================
-             SIGN-IN STEP 1 / 3: ACCOUNT LOOKUP
-             ================================================================ -->
+        
         <div class="screen" id="scr-si-1">
           <div class="step-nav">
             <button class="back-btn ripple-host" type="button" onclick="__ncSuGoScreen('scr-welcome')" aria-label="Back">
@@ -5870,9 +5836,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           </div>
         </div>
 
-        <!-- ================================================================
-             SIGN-IN STEP 2 / 3: EMAIL CODE VERIFICATION
-             ================================================================ -->
+        
         <div class="screen" id="scr-si-2">
           <div class="step-nav">
             <button class="back-btn ripple-host" type="button" onclick="__ncSuGoScreen('scr-si-1')" aria-label="Back">
@@ -5906,9 +5870,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
           <button class="btn btn-primary ripple-host stagger" style="--i:3" type="button" onclick="__ncSuVerifySigninOtp()" data-i18n="btnVerifyCode">Verify Code</button>
         </div>
 
-        <!-- ================================================================
-             SIGN-IN STEP 3 / 3: UNLOCK WITH PIN OR 24-WORD RECOVERY PHRASE
-             ================================================================ -->
+        
         <div class="screen" id="scr-si-3">
           <div class="step-nav">
             <button class="back-btn ripple-host" type="button" onclick="__ncSuSigninStep3Back()" aria-label="Back">
@@ -5920,7 +5882,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
             <div class="step-counter">3 / 3</div>
           </div>
 
-          <!-- PIN UNLOCK SUB-VIEW -->
+          
           <div id="siPinSub">
             <h2 class="step-heading stagger" style="--i:0" data-i18n="si3Title">Unlock your vault</h2>
             <p class="step-sub stagger" style="--i:1" data-i18n="si3Sub">Enter your App Lock PIN.</p>
@@ -5951,7 +5913,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
             </div>
           </div>
 
-          <!-- PHRASE RECOVERY SUB-VIEW -->
+          
           <div id="siPhraseSub" style="display:none;">
             <h2 class="step-heading" data-i18n="siPhraseTitle">Recover with 24 words</h2>
             <p class="step-sub" data-i18n="siPhraseSub">Enter your 24-word recovery phrase to restore access.</p>
@@ -5994,9 +5956,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
     </div>
   </div>
 
-  <!-- ========================================================================
-       ANIMATED LIQUID GLASS MODAL / PICKER CARD SHEET
-       ======================================================================== -->
+  
   <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -6008,10 +5968,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
   </div>
 </div>
 
-  <!-- v11.8.9: the privacy veil is a direct child of <body> (moved out of
-       #appShell) so position:fixed inset:0 truly covers the viewport —
-       inside the shell it was confined to the 448px frame by the shell's
-       overflow/filter. Covers the app on tab switch / window blur. -->
+  
   <div id="ncPrivacyVeil" class="privacy-veil privacy-veil-overlay" style="display:none;" onclick="__ncPrivacyVeilHide()">
     <div class="privacy-glow-mark"></div>
     <div class="privacy-veil-content">
@@ -10710,8 +10667,8 @@ function __ncMsgTs(m) {
   if (m.sentUnix) return m.sentUnix * 1000;
   return 0;
 }
-function __ncFmtClock(ts) { return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
-function __ncFmtDateTime(ts) { return new Date(ts).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+function __ncFmtClock(ts) { return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }); }
+function __ncFmtDateTime(ts) { return new Date(ts).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }); }
 function __ncDayKey(ts) { var d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
 function __ncDayLabel(ts) {
   var now = new Date(); var d = new Date(ts);
@@ -14709,7 +14666,7 @@ function __ncGroupMarkChatRemoved(gid) {
     const chat = __ncGroupFindChat(gid);
     if (chat) {
       chat.groupState = "removed";
-      chat.messages.push({ id: "grp_removed_" + Date.now(), from: "them", sender: "NextChat", text: "You were removed — you can still read older messages", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), status: "received", reactions: [], crypto: null });
+      chat.messages.push({ id: "grp_removed_" + Date.now(), from: "them", sender: "NextChat", text: "You were removed — you can still read older messages", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), status: "received", reactions: [], crypto: null });
       try { if (typeof saveV3StateSoon === "function") saveV3StateSoon(); } catch (e) {}
       try { if (typeof renderChats === "function") renderChats(); } catch (e) {}
       try { if (typeof activeChatId !== "undefined" && activeChatId === chat.id && typeof renderMessages === "function") renderMessages(); } catch (e) {}
@@ -15115,7 +15072,7 @@ async function __ncGroupSendMessage(groupId, text, opts) {
      upload tile and the group fan-out share one bubble. */
   const msg = o.msg || {
     id: (typeof __ncNewMsgId === "function" ? __ncNewMsgId() : "m_" + Date.now()), from: "me", sender: "You", sender_fp: group.my_fp, text: String(text), ts: Date.now(), sentTs: null, reactionsBy: {},
-    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }),
     status: "sending", msgId: msgId, relayId: null, reactions: [], crypto: null,
     groupSeq: null, groupEpoch: group.epoch, sentUnix: Math.floor(Date.now() / 1000),
   };
@@ -15276,7 +15233,7 @@ function __ncGroupInsertDecrypted(group, chat, env, dec, qm) {
   } catch (e) {}
   const senderLabel = (typeof __ncGroupSenderLabel === "function") ? __ncGroupSenderLabel(senderName) : ("@" + senderName);
   /* Team G: keep the roster username for member tags */
-  const timeStr = new Date((env.sent_unix || Math.floor(Date.now() / 1000)) * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const timeStr = new Date((env.sent_unix || Math.floor(Date.now() / 1000)) * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" });
   /* Media descriptors ride inside the group plaintext exactly as in
      DMs — the envelope auth already passed, so the key inside is
      from the sender's signed chain. */
@@ -16460,7 +16417,7 @@ function __ncFormatLastSeen(unix) {
   if (!unix || typeof unix !== "number") return "";
   const d = new Date(unix * 1000);
   const now = new Date();
-  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" });
   const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
   if (sameDay) return "Last seen today at " + time;
   const y = new Date(now.getTime() - 86400000);
@@ -18276,7 +18233,7 @@ async function __ncGroupReaddRotated(groupId, username, newFp) {
     var chat = __ncGroupFindChat(groupId);
     if (chat) {
       try { __ncGroupSyncChatMembers(chat, group); } catch (e) {}
-      chat.messages.push({ id: "grp_rejoin_" + Date.now(), from: "them", sender: "NextChat", text: __ncDisplayNameFor(u) + "'s device keys changed — they rejoined the group", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), ts: Date.now(), status: "received", reactions: [], crypto: null });
+      chat.messages.push({ id: "grp_rejoin_" + Date.now(), from: "them", sender: "NextChat", text: __ncDisplayNameFor(u) + "'s device keys changed — they rejoined the group", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), ts: Date.now(), status: "received", reactions: [], crypto: null });
       saveV3StateSoon(); renderChats();
       if (activeChatId === chat.id) renderMessages();
     }
@@ -18298,7 +18255,7 @@ function __ncSafetyChangedNotice(username, held) {
       text: held
         ? "Safety number changed — " + who + "'s device keys changed. Your messages are held until you verify and accept the new key above."
         : "Safety number changed — " + who + "'s device keys changed. Check the safety code before sharing sensitive info.",
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }),
       ts: Date.now(), status: "received", reactions: [], crypto: null, system: true
     });
     try { if (typeof __ncTouchChatTop === "function") __ncTouchChatTop(chat); } catch (e) {}
@@ -20366,7 +20323,7 @@ function __ncUndecryptablePlaceholder(chat, msgId) {
     if (chat.messages.some(function (x) { return x.relayId === msgId; })) return false;
     chat.messages.push({
       id: "undec_" + msgId, from: "them", sender: "", text: "Couldn't decrypt this message yet — it will retry automatically.",
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), ts: Date.now(),
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), ts: Date.now(),
       status: "received", relayId: msgId, reactions: [], reactionsBy: {}, crypto: null, undecryptable: true,
     });
     return true;
@@ -21462,7 +21419,7 @@ async function __ncRelaySyncChatInner(username, __syncOpts) {
     try { const _o = JSON.parse(text); __ncLooksMedia = !!(_o && _o.type === "nc-media"); } catch (e) {}
     if (__ncLooksMedia) {
       if (chat.messages.some(function (x) { return x.relayId === m.msg_id; })) { __ncAckIdsCb.push(m.msg_id); continue; } /* v11.8.18 (CZ58): dedupe re-acks — the sender resends unacked messages expecting exactly this; a silent dedupe strands the tick on "sent" forever when the first ack died in a generation replacement */
-      chat.messages.push({ id: __ncNewMsgId(), from: "them", text: "Media message could not be loaded", time: new Date(m.enqueued_at ? (m.enqueued_at > 1e12 ? m.enqueued_at : m.enqueued_at * 1000) : Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), ts: m.enqueued_at ? (m.enqueued_at > 1e12 ? m.enqueued_at : m.enqueued_at * 1000) : Date.now(), status: "received", relayId: m.msg_id, msgId: m.msg_id, reactions: [], reactionsBy: {}, crypto: null });
+      chat.messages.push({ id: __ncNewMsgId(), from: "them", text: "Media message could not be loaded", time: new Date(m.enqueued_at ? (m.enqueued_at > 1e12 ? m.enqueued_at : m.enqueued_at * 1000) : Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), ts: m.enqueued_at ? (m.enqueued_at > 1e12 ? m.enqueued_at : m.enqueued_at * 1000) : Date.now(), status: "received", relayId: m.msg_id, msgId: m.msg_id, reactions: [], reactionsBy: {}, crypto: null });
       added++; addedIds.push(m.msg_id);
       __ncScheduleDisappear(chat, chat.messages[chat.messages.length - 1], {}); /* v11.8.8 P41-11: receiver-side disappearing timer (local only). */
       __ncAckIdsCb.push(m.msg_id); /* v11.8.18 (CB): coalesced below */
@@ -27764,7 +27721,7 @@ function __ncCallTimeLabel(ts) {
      viewer's timezone — never a frozen "Today" string. */
   try {
     var d = new Date(ts), now = new Date();
-    var t = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    var t = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" });
     var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
     var yest = new Date(now.getTime() - 86400000);
     var isYest = d.getFullYear() === yest.getFullYear() && d.getMonth() === yest.getMonth() && d.getDate() === yest.getDate();
@@ -27891,7 +27848,7 @@ function openNewPostModal() {
 function publishPost() {
   const txt = (document.getElementById("newPostTxt").value || "").trim();
   if (!txt) { toast("Write something first"); return; }
-  communityPosts.unshift({ id: "p_" + Date.now(), author: userProfile.name, handle: "@" + (userProfile.username || ""), time: new Date().toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), text: txt, likes: 0, liked: false });
+  communityPosts.unshift({ id: "p_" + Date.now(), author: userProfile.name, handle: "@" + (userProfile.username || ""), time: new Date().toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), text: txt, likes: 0, liked: false });
   saveV3StateSoon();
   closeModal(); renderCommunities(); toast("Saved to Spaces on this device");
 }
@@ -33153,7 +33110,7 @@ async function __ncMediaSendFile(file, kind, caption, retryMsg, opts) { /* v11.8
     id: "m_" + Date.now(), from: "me", media: kind, mediaE2e: true, viewOnce: !!(opts && opts.viewOnce), viewOnceOpenedByPeer: false, livePhoto: !!(opts && opts.live),
     mediaState: "uploading", mediaProgress: 0,
     text: __ncMediaKindLabel(kind),
-    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }),
     status: "sending", msgId: relayMsgId, relayId: null, reactions: [], crypto: null,
   };
   /* v11.8.10 P0-2: the local preview exists from the first paint — the
@@ -33411,7 +33368,7 @@ async function __ncMediaSendVoiceBlob(blob, durSec, mime, peaks, transcript, sha
     id: "m_" + Date.now(), from: "me", media: "voice", mediaE2e: true, isVoice: true, viewOnce: !!viewOnce, viewOnceOpenedByPeer: false, peaks: peaks || null, transcript: viewOnce ? null : (transcript || null), transcriptWords: (!viewOnce && shareTr && shareTr.words && shareTr.words.length) ? shareTr.words : null, transcriptLang: (!viewOnce && shareTr && shareTr.lang) || "",
     mediaState: "uploading", mediaProgress: 0,
     text: mm + ":" + ss,
-    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }),
     status: "sending", msgId: relayMsgId, relayId: null, reactions: [], crypto: null, durSec: (typeof durSec === "number" && durSec > 0) ? Math.round(durSec) : null, duration: (typeof durSec === "number" && durSec > 0) ? Math.round(durSec) : null, /* v11.8.18 (CR2) */
   };
   chat.messages.push(msg);
@@ -33518,7 +33475,7 @@ function __ncMediaIncomingRecord(desc, queueMsg) {
        older sender did not include it (corrected once playback starts). */
     text: (desc.kind === "voice" && desc.dur) ? __ncFmtDur(desc.dur) : (desc.kind === "voice" ? "0:00" : __ncMediaKindLabel(desc.kind)),
     time: new Date(queueMsg && queueMsg.enqueued_at ? queueMsg.enqueued_at * 1000 : Date.now())
-      .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }),
     status: "received", relayId: queueMsg ? queueMsg.msg_id : null,
     reactions: [], crypto: null,
   };
@@ -34835,7 +34792,7 @@ function saveScheduled() {
   chat.messages.push({ id: id, from: "me", text: txt, scheduled: true, schedWhen: whenMs, time: __ncFmtClock(whenMs), ts: whenMs, createdTs: Date.now(), sentTs: null, status: "scheduled", reactions: [], reactionsBy: {}, crypto: null });
   getScheduled().push({ id: id, chatId: chat.id, text: txt, when: whenMs, sent: false });
   saveV3StateSoon(); closeModal(); renderMessages(); renderChats();
-  toast("Message scheduled for " + new Date(whenMs).toLocaleString([], { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }));
+  toast("Message scheduled for " + new Date(whenMs).toLocaleString([], { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short", timeZone: "Asia/Karachi" }));
 }
 /* undo send bar */
 function showUndoBar(msgId) {
@@ -34937,7 +34894,7 @@ async function publishEvent() {
   const me = String((userProfile && userProfile.username) || "me").toLowerCase();
   const ev = { eventId: __ncUuidV4(), title: t, whenMs: whenMs, rsvpBy: {}, rsvp: "going", going: 1, maybe: 0, cant: 0 };
   ev.rsvpBy[me] = "going";
-  const text = "📅 " + t + " — " + new Date(whenMs).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " (PKT)";
+  const text = "📅 " + t + " — " + new Date(whenMs).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }) + " (PKT)";
   const msg = { id: __ncNewMsgId(), from: "me", text: text, event: ev, time: __ncFmtClock(__now), ts: __now, sentTs: null, status: "sending", reactions: [], reactionsBy: {}, crypto: null, wireText: __ncEncodeMsgV2({ text: text, event: __ncEventToWire(ev), ts: __now }) };
   if (chat.isRelay) msg.msgId = __ncUuidV4();
   chat.messages.push(msg);
@@ -34994,7 +34951,7 @@ function addNotif(icon, text, chatId) {
   const chat = chatId ? getChats().find(c => c.id === chatId) : null;
   if (chat && chat.blocked) return;
   const silent = getExtras().dnd || (chat && (__ncChatMuted(chat) || (chat.notifPref === "mentions" && !__ncMentionsMe(text))));
-  getNotifs().unshift({ id: "n_" + Date.now(), icon, text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), read: !!silent, chatId: chatId || null });
+  getNotifs().unshift({ id: "n_" + Date.now(), icon, text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), read: !!silent, chatId: chatId || null });
   saveV3StateSoon(); updateNotifDot();
 }
 function updateNotifDot() {
@@ -36479,7 +36436,7 @@ async function __ncSendTextToChat(chat, text) {
   if (chat.isGroup && chat.groupId && typeof __ncGroupSendMessage === "function") {
     try { var gr = await __ncGroupSendMessage(chat.groupId, text); return { status: gr && gr.ok ? "sent" : "not-sent" }; } catch (e) { return { status: "not-sent" }; }
   }
-  var msg = { id: "m_" + Date.now() + "_" + Math.floor(Math.random() * 100000), from: "me", text: text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), status: "sending", reactions: [], crypto: null };
+  var msg = { id: "m_" + Date.now() + "_" + Math.floor(Math.random() * 100000), from: "me", text: text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), status: "sending", reactions: [], crypto: null };
   chat.messages.push(msg);
   if (activeChatId === chat.id) renderMessages(msg.id, "me");
   renderChats(); saveV3StateSoon();
@@ -36503,7 +36460,7 @@ async function __ncSendKindToChat(chat, type, payload, fields, fallbackText) {
     try { var gr = await __ncGroupSendMessage(chat.groupId, fallbackText || (fields && fields.text) || ""); return { status: gr && gr.ok ? "sent" : "not-sent" }; } catch (e) { return { status: "not-sent" }; }
   }
   var cid = "c_" + __ncUuidV4();
-  var msg = Object.assign({ id: "m_" + Date.now() + "_" + Math.floor(Math.random() * 100000), from: "me", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), status: "sending", reactions: [], crypto: null, cid: cid }, fields || {});
+  var msg = Object.assign({ id: "m_" + Date.now() + "_" + Math.floor(Math.random() * 100000), from: "me", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), status: "sending", reactions: [], crypto: null, cid: cid }, fields || {});
   chat.messages.push(msg);
   __ncHaptic("send"); __ncPlaySendSound();
   if (activeChatId === chat.id) renderMessages(msg.id, "me");
@@ -36548,7 +36505,7 @@ function __ncApplyKindMessage(u, o) {
     return;
   }
   if (o.cid && chat.messages.some(function (x) { return x.cid === o.cid; })) return;
-  var msg = { id: "m_" + Date.now() + "_" + Math.floor(Math.random() * 100000), from: "them", time: new Date(o._ts || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), status: "received", reactions: [], crypto: null, cid: o.cid || null };
+  var msg = { id: "m_" + Date.now() + "_" + Math.floor(Math.random() * 100000), from: "them", time: new Date(o._ts || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), status: "received", reactions: [], crypto: null, cid: o.cid || null };
   if (o.t === "nc-location-v1") {
     var lat = Number(o.lat), lng = Number(o.lng);
     if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
@@ -37329,7 +37286,7 @@ async function __ncMomentDeleteCurrent() {
 })();
 
 </script>
-<!-- NextChat calls v1 applied by build-calls-patch.py — NC_CALLS_V1_APPLIED -->
+
 <script>
 /* ============================================================================
    NextChat Live Calls v1 — 1:1 audio + video (calls-module.js)
@@ -38259,7 +38216,7 @@ async function __ncMomentDeleteCurrent() {
           id: "cl_" + Date.now() + "_" + Math.floor(Math.random() * 1e6),
           name: o.name || ("@" + o.peer), avatar: o.avatar || "@", color: o.color || "",
           type: o.isVideo ? "Video Call" : "Voice Call",
-          time: "Today, " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), ts: (o.ts && o.ts > 0 && o.ts <= now.getTime() + 86400000) ? o.ts : now.getTime(), callId: o.callId || null, /* v11.8.18 (CB/011) */
+          time: "Today, " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), ts: (o.ts && o.ts > 0 && o.ts <= now.getTime() + 86400000) ? o.ts : now.getTime(), callId: o.callId || null, /* v11.8.18 (CB/011) */
           video: !!o.isVideo, missed: !!o.missed,
           direction: o.direction || "outgoing", outcome: o.outcome || "ended",
           durationSecs: o.durationSecs || 0,
@@ -38278,7 +38235,7 @@ async function __ncMomentDeleteCurrent() {
         ch.messages.push({
           id: "m_call_" + Date.now(), from: "them",
           text: inv.frame.kind === "video" ? "Missed video call" : "Missed voice call",
-          time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }),
           status: "received", reactions: [], crypto: null, callEvent: "missed"
         });
         if (typeof __ncBumpUnread === "function") __ncBumpUnread(ch);
@@ -40670,7 +40627,7 @@ window.__ncApplySpacePost = function (u, o) {
   communityPosts.unshift({
     id: o.post_id, author: String(o.name || (chat ? chat.name : "@" + u)).slice(0, 80),
     authorUser: String(u).toLowerCase(), handle: "@" + String(u).toLowerCase(),
-    time: new Date(o.created_at || Date.now()).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }),
+    time: new Date(o.created_at || Date.now()).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }),
     text: String(o.text).slice(0, 2000), likes: 0, liked: false, likers: []
   });
   saveV3StateSoon();
@@ -40696,7 +40653,7 @@ publishPost = async function () {
     id: "sp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
     author: userProfile.name, authorUser: String(userProfile.username || "").toLowerCase(),
     handle: "@" + (userProfile.username || ""),
-    time: new Date().toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }),
+    time: new Date().toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }),
     text: txt, likes: 0, liked: false, likers: []
   };
   communityPosts.unshift(post);
@@ -40753,7 +40710,7 @@ window.__ncChannelAddPost = function (chId) {
   var ch = getChannels().find(function (c) { return c.id === chId; }); if (!ch) return;
   var txt = (($("chPostTxt") || {}).value || "").trim();
   if (!txt) { toast("Write a channel post first"); return; }
-  ch.posts.unshift({ id: "cp_" + Date.now(), text: txt, time: new Date().toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), likes: 0, likedByMe: false });
+  ch.posts.unshift({ id: "cp_" + Date.now(), text: txt, time: new Date().toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }), likes: 0, likedByMe: false });
   saveV3StateSoon(); toast("Posted to your channel on this phone (preview)"); openChannel(chId);
 };
 window.__ncChannelDelete = function (chId) {
@@ -41499,6 +41456,65 @@ window.__ncG66={
 document.documentElement.classList.add('nc-lite-smooth');
 var m=document.getElementById('liveFpsMotion'); if(m) m.textContent='Motion: Smooth (Lite)';
 window.addEventListener('online',function(){document.dispatchEvent(new CustomEvent('nc:g66-online',{detail:window.__ncG66.pending()}))});
+})();
+</script>
+
+<style id="nc-g67-style">
+/* g67 P0: overlays must never be blank/invisible when open; animation kept, blur off */
+#lockScreen.open,#callScreen.open,#incomingCallScreen.open{position:fixed!important;inset:0!important;display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}
+#lockScreen.open{z-index:99990!important;background:radial-gradient(circle at 50% 20%,#0d333c 0%,#070d1b 68%)!important;color:#fff!important}
+#callScreen.open,#incomingCallScreen.open{z-index:99980!important;color:#fff!important}
+#lockScreen.open>*,#callScreen.open>*,#incomingCallScreen.open>*{opacity:1!important;visibility:visible!important}
+body.nc-locked #appShell{pointer-events:none!important}
+#chatScreen .chat-header,#chatScreen header,.identity-island{pointer-events:auto!important;transform:none!important;will-change:auto!important}
+.msg-row,.chat-item,.space-row{content-visibility:auto;contain-intrinsic-size:auto 72px}
+.ambient-bg,.orb,#auroraCanvas,#particleCanvas{display:none!important}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media (prefers-reduced-motion:no-preference){.overlay-screen.open{transition:opacity .18s ease!important}}
+</style>
+<script id="nc-g67">
+(function(){"use strict";if(window.__NC_G67)return;window.__NC_G67=true;
+var TZ="Asia/Karachi";
+window.__ncFmtClockG67=function(ts){try{return new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",timeZone:TZ})}catch(e){return ""}};
+try{window.__ncFmtClock=window.__ncFmtClockG67}catch(e){}
+function $(id){return document.getElementById(id)}
+function forceOpen(el){if(!el)return;try{if(el.parentElement!==document.body)document.body.appendChild(el)}catch(e){}el.classList.add("open");el.style.opacity="1";el.style.visibility="visible";el.style.pointerEvents="auto";el.style.transform="none"}
+function stripRawComments(root){try{var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);var n,bad=[];while(n=w.nextNode()){var p=n.parentElement;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName))continue;var t=n.nodeValue||"";if(t.indexOf("/*")>=0||t.indexOf("*/")>=0||t.indexOf("<!--")>=0||t.indexOf("-->")>=0)bad.push(n)}bad.forEach(function(n){n.nodeValue=(n.nodeValue||"").replace(/\/\*[\s\S]*?\*\//g,"").replace(/<!--[\s\S]*?-->/g,"").replace(/\/\*|\*\/|<!--|-->/g,"")})}catch(e){}}
+function lockGuard(){try{var ls=$("lockScreen");if(!ls)return;var locked=document.body.classList.contains("nc-locked");
+ if(locked){forceOpen(ls);var sh=$("appShell");if(sh){sh.setAttribute("aria-hidden","true");try{sh.inert=true}catch(e){}sh.style.pointerEvents="none"}}
+ else{var sh2=$("appShell");if(sh2&&!ls.classList.contains("open")){sh2.removeAttribute("aria-hidden");try{sh2.inert=false}catch(e){}sh2.style.pointerEvents=""}}
+ stripRawComments(ls)}catch(e){}}
+document.addEventListener("click",function(e){try{if(!document.body.classList.contains("nc-locked"))return;var t=e.target;if(t.closest&&t.closest("#lockScreen,#modalBackdrop"))return;e.preventDefault();e.stopPropagation();lockGuard()}catch(err){}},true);
+document.addEventListener("keydown",function(e){try{if(document.body.classList.contains("nc-locked")&&e.key==="Escape"){e.preventDefault();e.stopPropagation();lockGuard()}}catch(err){}},true);
+function callGuard(){try{["callScreen","incomingCallScreen"].forEach(function(id){var el=$(id);if(el&&el.classList.contains("open")){forceOpen(el);stripRawComments(el);var dock=el.querySelector(".call-dock,.incoming-call-actions");if(dock){dock.style.opacity="1";dock.style.visibility="visible";dock.style.pointerEvents="auto"}}})}catch(e){}}
+function headerGuard(){try{var cs=$("chatScreen");if(!cs||cs.offsetParent===null&&getComputedStyle(cs).display==="none")return;
+ ["chatHeaderName","chatHeaderSub","chatHeaderAvatar"].forEach(function(id){var el=$(id);if(el){el.style.opacity="1";el.style.visibility="visible";el.style.pointerEvents="auto";try{el.inert=false}catch(e){}}});
+ var chat=null;try{chat=(typeof getChats==="function"&&typeof activeChatId!=="undefined")?getChats().find(function(c){return c.id===activeChatId}):null}catch(e){}
+ if(chat){var nm=$("chatHeaderName");if(nm&&(!nm.textContent||nm.textContent==="NextChat"))nm.textContent=chat.nickname||chat.name||chat.username||"NextChat";
+ var sub=$("chatHeaderSub");if(sub&&!sub.textContent)sub.textContent=chat.isGroup?("Group • "+((chat.members||[]).length)+" members"):(chat.handle||"Online")}}
+catch(e){}}
+/* service_unavailable tick delay: bounded retry for safe/idempotent relay calls */
+if(window.fetch&&!window.__ncG67Fetch){window.__ncG67Fetch=true;var _fetch=window.fetch.bind(window);
+ window.fetch=function(input,init){var method=((init&&init.method)||(input&&input.method)||"GET").toUpperCase();
+  var url=String((input&&input.url)||input||"");var body=init&&init.body;
+  var idem=method==="GET"||method==="HEAD"||(init&&init.headers&&JSON.stringify(init.headers).toLowerCase().indexOf("idempot")>=0)||(typeof body==="string"&&/(client_?id|idempot|msg_?id|envelope)/i.test(body));
+  function attempt(n){var req;try{req=(input&&input.clone)?input.clone():input}catch(e){req=input}
+   return _fetch(req,init).then(function(res){if(res&&res.status===503&&idem&&n<3){return res.clone().text().catch(function(){return ""}).then(function(t){if(/service_unavailable|temporarily|unavailable/i.test(t||"")||n<2){return new Promise(function(r){setTimeout(r,[250,750,2000][n])}).then(function(){return attempt(n+1)})}return res})}return res},function(err){if(idem&&n<3&&navigator.onLine!==false){return new Promise(function(r){setTimeout(r,[250,750,2000][n])}).then(function(){return attempt(n+1)})}throw err})}
+  return attempt(0)}}
+function wake(){try{if(typeof __ncCheckRelay==="function")__ncCheckRelay()}catch(e){}try{if(typeof __ncResumeSendingSweep==="function")__ncResumeSendingSweep()}catch(e){}try{document.dispatchEvent(new CustomEvent("nc:g67-online"))}catch(e){}}
+window.addEventListener("online",wake);document.addEventListener("visibilitychange",function(){if(!document.hidden){wake();lockGuard();callGuard();headerGuard()}});
+/* immediate tick repaint on ack */
+try{if(window.__ncG66&&window.__ncG66.ack&&!window.__ncG66.__g67){var _ack=window.__ncG66.ack;window.__ncG66.__g67=true;window.__ncG66.ack=function(){var r=_ack.apply(this,arguments);try{requestAnimationFrame(function(){if(typeof renderMessages==="function")renderMessages()})}catch(e){}return r}}}catch(e){}
+/* wrap open/start without changing semantics */
+try{if(typeof openChat==="function"&&!window.__ncG67Open){window.__ncG67Open=true;var _open=openChat;openChat=function(){var r=_open.apply(this,arguments);requestAnimationFrame(headerGuard);setTimeout(headerGuard,120);return r};window.openChat=openChat}}catch(e){}
+try{if(typeof startCall==="function"&&!window.__ncG67Call){window.__ncG67Call=true;var _call=startCall;startCall=function(){var r=_call.apply(this,arguments);setTimeout(callGuard,50);setTimeout(callGuard,350);return r};window.startCall=startCall}}catch(e){}
+/* FPS stability: stop decorative canvases, keep UI animation */
+try{["__ncSuAuroraStop"].forEach(function(k){if(typeof window[k]==="function")window[k]()});document.querySelectorAll("canvas#auroraCanvas,canvas#particleCanvas").forEach(function(c){c.style.display="none"})}catch(e){}
+var mo=new MutationObserver(function(){lockGuard();callGuard()});
+try{mo.observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true})}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){lockGuard();callGuard();headerGuard();stripRawComments(document.body)});
+setTimeout(function(){lockGuard();callGuard();headerGuard()},300);setInterval(function(){lockGuard();callGuard();headerGuard()},4000);
+window.__ncG67={lockGuard:lockGuard,callGuard:callGuard,headerGuard:headerGuard,stripRawComments:stripRawComments,fmtClock:window.__ncFmtClockG67};
 })();
 </script>
 </body>
