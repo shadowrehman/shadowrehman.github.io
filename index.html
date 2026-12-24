@@ -1301,6 +1301,11 @@ document.documentElement.classList.add("nc-boot-pending");})();
 .call-remote::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(transparent, rgba(3,6,12,.65)); z-index: 2; pointer-events: none; }
 .call-overlay .call-dock { position: relative; z-index: 3; }
 .call-overlay.video-live .sonar-stage, .call-overlay.video-live .wave-bars { display: none; }
+  /* g63: ringing/end-call never hidden below fold on short phones */
+  #callScreen.open{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #callScreen .call-dock{position:sticky;bottom:0;flex:none;margin-top:12px}
+  #callScreen .call-dock .call-btn.end{order:99;flex:0 0 auto}
+  @media (max-height:700px){#callScreen{padding:20px 16px 16px}#callScreen .sonar-stage{width:104px;height:104px;margin:12px auto}#callScreen .call-avatar-core{width:68px;height:68px;font-size:24px}}
   .call-remote video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0b1526; } /* v11.8.8: the duplicate 190px rule capped remote video — full-stage now */
   @keyframes callRemoteIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
   .call-e2e { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-top: 10px; animation: callRemoteIn 0.4s var(--spring) both; }
@@ -4258,7 +4263,7 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
       <div class="topbar rise d1">
         <button class="pill" id="ncw-btn-theme" type="button" aria-label="Theme and Ambience — open theme picker" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 9-2.2 9-6.5 0-1.7-1.3-2.5-3-2.5h-2.2c-1.2 0-2 .9-1.7 2 .3 1.1-.5 2-1.6 2H12"/></svg>
-          Theme &amp; Ambience
+          <span data-ncw-i18n="themeTitle">Theme &amp; Ambience</span>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <button class="pill" id="ncw-btn-lang" type="button" aria-label="Language: English — open language list" aria-haspopup="dialog">
@@ -4280,8 +4285,8 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
         </div>
 
         <p class="eyebrow rise d2"><span class="dot" aria-hidden="true"></span>NEXTCHAT • PRIVATE BY DESIGN</p>
-        <h1 class="rise d3">Welcome to <span class="grad">NextChat<svg class="swoosh" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 15 C 80 5, 200 4, 294 12"/></svg></span></h1>
-        <p class="subtext rise d3">Your chats stay on this device. No phone number. The NextChat relay is live.</p>
+        <h1 class="rise d3" id="ncw-h1">Welcome to <span class="grad">NextChat<svg class="swoosh" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 15 C 80 5, 200 4, 294 12"/></svg></span></h1>
+        <p class="subtext rise d3" data-ncw-i18n="welcomeSub">Your chats stay on this device. No phone number. The NextChat relay is live.</p>
 
         <div class="honest rise d4">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
@@ -4293,15 +4298,15 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
       <div class="chips rise d5" role="list" aria-label="NextChat trust points">
         <div class="chip" role="listitem" aria-label="No Phone — Zero SIM ID">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M4 4l16 16"/></svg></div>
-          <b>No Phone</b><span>Zero SIM ID</span>
+          <b data-ncw-i18n="feat1Title">No Phone</b><span data-ncw-i18n="feat1Sub">Zero SIM ID</span>
         </div>
         <div class="chip" role="listitem" aria-label="Local Vault — Stored on this device only">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></div>
-          <b>Local Vault</b><span>Stored on this device only</span>
+          <b data-ncw-i18n="feat2Title">Local Vault</b><span data-ncw-i18n="feat2Sub">Stored on this device only</span>
         </div>
         <div class="chip" role="listitem" aria-label="24-Word Key — Self-Custody">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7.5l3 3M13.8 10.2l2.4 2.4"/></svg></div>
-          <b>24-Word Key</b><span>Self-Custody</span>
+          <b data-ncw-i18n="feat3Title">24-Word Key</b><span data-ncw-i18n="feat3Sub">Self-Custody</span>
         </div>
       </div>
 
@@ -4312,16 +4317,16 @@ html:has(#ncwRoot.ncw-welcome-on),body:has(#ncwRoot.ncw-welcome-on){height:100dv
         <button class="cta cta-primary" type="button" data-action="signup"
           aria-label="Sign up (new account). Create local identity and 24-word key (PIN optional later)">
           <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg></span>
-          <span class="tx"><b>Sign up (new account)</b>
-          <span>Create local identity &amp; 24-word key (PIN optional later)</span></span>
+          <span class="tx"><b data-ncw-i18n="btnSignup">Sign up (new account)</b>
+          <span data-ncw-i18n="btnSignupSub">Create local identity &amp; 24-word key (PIN optional later)</span></span>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
         </button>
 
         <button class="cta cta-secondary" type="button" data-action="signin"
           aria-label="Sign in (I already have an account). Unlock with PIN or 24-word recovery phrase">
           <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7.5l3 3M13.8 10.2l2.4 2.4"/></svg></span>
-          <span class="tx"><b>Sign in (I already have an account)</b>
-          <span>Unlock with PIN or 24-word recovery phrase</span></span>
+          <span class="tx"><b data-ncw-i18n="btnSignin">Sign in (I already have an account)</b>
+          <span data-ncw-i18n="btnSigninSub">Unlock with PIN or 24-word recovery phrase</span></span>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
         </button>
 
@@ -4436,7 +4441,7 @@ root.querySelectorAll(".scrim").forEach(function(scrim){
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape")root.querySelectorAll(".scrim.open").forEach(closeSheet);});
 function bindThemeBtn(btn){if(btn)btn.addEventListener("click",function(){openSheet("ncw-scrim-theme");});}
-function bindLangBtn(btn){if(btn)btn.addEventListener("click",function(){openSheet("ncw-scrim-lang");renderLangs("");});}
+function bindLangBtn(btn){if(btn)btn.addEventListener("click",function(){openSheet("ncw-scrim-lang");var __s63=document.getElementById("ncw-lang-search");if(__s63)__s63.value="";renderLangs("");});} /* g63 */
 bindThemeBtn(document.getElementById("ncw-btn-theme"));
 bindLangBtn(document.getElementById("ncw-btn-lang"));
 bindThemeBtn(document.getElementById("ncw-su-btn-theme"));
@@ -4457,6 +4462,8 @@ function langLabel(){var l=_langs().find(function(x){return x.code===curLang;})|
   ["ncw-lang-label","ncw-g-lang-label","langTriggerLabel"].forEach(function(id){
     var el=document.getElementById(id);if(el)el.textContent=l.native;});}
 function applyLang(code){curLang=code;
+  try{var __d63=(typeof __ncSuI18N!=="undefined"&&__ncSuI18N[code])||{};var __en63=(typeof __ncSuI18N!=="undefined"&&__ncSuI18N.en)||{};
+  document.querySelectorAll("#ncwRoot [data-ncw-i18n]").forEach(function(el){var k=el.getAttribute("data-ncw-i18n");el.textContent=__d63[k]||__en63[k]||el.textContent;});}catch(e){} /* g63 Spanish welcome */
   try{localStorage.setItem("nextchat_signup_lang",code);}catch(e){}
   if(typeof __ncSuApplyLanguage==="function")try{__ncSuApplyLanguage(code);}catch(e){}
   if(typeof setLanguage==="function"&&(code==="en"||code==="ur"))try{setLanguage(code);}catch(e){}
@@ -4464,7 +4471,7 @@ function applyLang(code){curLang=code;
 function renderLangs(filter){
   var list=document.getElementById("ncw-lang-list");if(!list)return;list.innerHTML="";
   var q=(filter||"").toLowerCase();
-  _langs().filter(function(l){return !q||l.native.toLowerCase().indexOf(q)>=0||(l.en||"").toLowerCase().indexOf(q)>=0;})
+  _langs().filter(function(l){return !q||l.native.toLowerCase().indexOf(q)>=0||(l.en||"").toLowerCase().indexOf(q)>=0||(l.code||"").toLowerCase().indexOf(q)>=0;}) /* g63 */
   .forEach(function(l){
     var b=document.createElement("button");b.type="button";b.className="lang-opt";
     b.setAttribute("role","radio");b.setAttribute("aria-checked",l.code===curLang?"true":"false");
@@ -4476,6 +4483,7 @@ function renderLangs(filter){
 }
 var ls=document.getElementById("ncw-lang-search");
 if(ls)ls.addEventListener("input",function(){renderLangs(ls.value);});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="ncw-lang-search")renderLangs(e.target.value);}); /* g63 search filter delegate */
 /* actions -> existing flows, no dead buttons */
 root.querySelectorAll("[data-action]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -6692,6 +6700,9 @@ function __ncSha256Sync(bytes) {
   return out;
 }
 function __ncGenPhrase() {
+  for (var __try63 = 0; __try63 < 50; __try63++) { var __w63 = __ncGenPhraseOnce(); if (new Set(__w63).size === 24) return __w63; } return __w63; /* g63: no duplicate words (rejection sampling, checksum stays valid) */
+}
+function __ncGenPhraseOnce() {
   var entropy = crypto.getRandomValues(new Uint8Array(32));
   var hash = __ncSha256Sync(entropy);
   var bits = "";
@@ -7454,7 +7465,7 @@ async function __ncServerPostDiag(path, body) {
       let j = null;
       try { j = await r.json(); } catch (e) { j = null; }
       if (!j) return { sent: false, diag: "http_" + r.status, error: "relay answered HTTP " + r.status + " without JSON" };
-      if (r.status === 429 || j.error === "rate_limited") return Object.assign({ diag: "rate_limited" }, j);
+      if (r.status === 429 || j.error === "rate_limited") { if (attempt > 0) return { sent: true, diag: "ok", alreadySent: true }; return Object.assign({ diag: "rate_limited", retry_after: j.retry_after_secs || j.retry_after || 60 }, j); } /* g63 */
       return Object.assign({ diag: "ok" }, j);
     } catch (e) {
       lastErr = String((e && e.name) || e || "request failed");
@@ -7569,7 +7580,8 @@ async function __ncRelayHealthProbe() {
     return r.ok ? "up" : "down";
   } catch (e) { return "down"; }
 }
-function __ncSendCodeReason(diag) {
+function __ncSendCodeReason(diag, retryAfter) {
+  if (diag === "rate_limited") return "A code was already sent recently — check your inbox (and spam), then wait " + Math.max(1, Math.ceil(Number(retryAfter) || 60)) + "s before requesting another."; /* g63 */
   if (diag === "offline") return "You're offline — check your connection, then tap Resend to try again.";
   if (diag === "timeout") return "The relay took too long to answer (timed out). Your connection may be slow — tap Resend to try again.";
   if (diag === "network") return "Could not reach the relay from this connection — tap Resend to try again.";
@@ -10692,7 +10704,7 @@ function __ncAISetDefaultLang(code) {
 
 function __ncMsgTs(m) {
   if (!m) return 0;
-  if (m.ts) return m.ts;
+  if (m.ts) return m.ts < 1e12 ? m.ts * 1000 : m.ts; /* g63 seconds->ms */
   if (m.sentTs) return m.sentTs;
   if (m.sentUnix) return m.sentUnix * 1000;
   return 0;
@@ -18600,6 +18612,8 @@ function __ncStartRefreshCycle() {
       try {
         var __chats = (typeof getChats === "function" ? getChats() : []).filter(function (c) { return c && c.isRelay && c.username && !c.blocked; });
         var __anyQueued = false;
+        /* g63: Connecting bound — queued >10min (not daily-limit) settles honestly even if ackNextAt blocked RetryUnsent */
+        try{var __swept63=false;__chats.forEach(function(c){(c.messages||[]).forEach(function(m){if(m&&m.from==="me"&&m.status==="queued"&&m.queueReason!=="daily-limit"&&m.queuedAt&&Date.now()-m.queuedAt>600000){m.status="not-sent";m.failReason="Could not connect securely — tap the message to retry.";__swept63=true;}});});if(__swept63){saveV3StateSoon();renderMessages();renderChats();}}catch(e){}
         __chats.forEach(function (c) {
           var __has = (c.messages || []).some(function (m) { return m && m.from === "me" && (m.status === "queued" || m.status === "local" || m.status === "sending" || (m.status === "not-sent" && m.failReason !== "blocked") || (m.status === "sent" && !m.deliveredTs && m.sentTs && Date.now() - m.sentTs > 10000)); });
           if (!__has) return;
@@ -21446,7 +21460,7 @@ async function __ncRelaySyncChatInner(username, __syncOpts) {
     try { const _o = JSON.parse(text); __ncLooksMedia = !!(_o && _o.type === "nc-media"); } catch (e) {}
     if (__ncLooksMedia) {
       if (chat.messages.some(function (x) { return x.relayId === m.msg_id; })) { __ncAckIdsCb.push(m.msg_id); continue; } /* v11.8.18 (CZ58): dedupe re-acks — the sender resends unacked messages expecting exactly this; a silent dedupe strands the tick on "sent" forever when the first ack died in a generation replacement */
-      chat.messages.push({ id: __ncNewMsgId(), from: "them", text: "Media message could not be loaded", time: new Date(m.enqueued_at ? m.enqueued_at * 1000 : Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), ts: m.enqueued_at ? m.enqueued_at * 1000 : Date.now(), status: "received", relayId: m.msg_id, msgId: m.msg_id, reactions: [], reactionsBy: {}, crypto: null });
+      chat.messages.push({ id: __ncNewMsgId(), from: "them", text: "Media message could not be loaded", time: new Date(m.enqueued_at ? (m.enqueued_at > 1e12 ? m.enqueued_at : m.enqueued_at * 1000) : Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), ts: m.enqueued_at ? (m.enqueued_at > 1e12 ? m.enqueued_at : m.enqueued_at * 1000) : Date.now(), status: "received", relayId: m.msg_id, msgId: m.msg_id, reactions: [], reactionsBy: {}, crypto: null });
       added++; addedIds.push(m.msg_id);
       __ncScheduleDisappear(chat, chat.messages[chat.messages.length - 1], {}); /* v11.8.8 P41-11: receiver-side disappearing timer (local only). */
       __ncAckIdsCb.push(m.msg_id); /* v11.8.18 (CB): coalesced below */
@@ -21474,7 +21488,7 @@ async function __ncRelaySyncChatInner(username, __syncOpts) {
         continue;
       }
     }
-    const __ncTs = m.enqueued_at ? m.enqueued_at * 1000 : Date.now();
+    const __ncTs = m.enqueued_at ? (m.enqueued_at > 1e12 ? m.enqueued_at : m.enqueued_at * 1000) : Date.now();
     const __ncRec = { id: __ncNewMsgId(), from: "them", text: __ncV2 ? String(__ncV2.text || "") : text, scam: __ncScamCheck(__ncV2 ? String(__ncV2.text || "") : text, chat), time: __ncFmtClock(__ncTs), ts: __ncTs, status: "received", relayId: m.msg_id, msgId: m.msg_id, reactions: [], reactionsBy: {}, crypto: null };
     if (__ncV2) {
       if (__ncV2.replyTo) { __ncRec.replyMeta = __ncV2.replyTo; __ncRec.replyTo = __ncV2.replyTo.snippet || ""; }
@@ -23596,9 +23610,10 @@ function renderChats() {
   var __ncStartCard = "";
   try {
     if (qBare && /^[a-z0-9_]{3,32}$/.test(qBare) && qBare !== String(userProfile.username || "").toLowerCase() && !getChats().some(function (c) { return c.isRelay && String(c.username || "").toLowerCase() === qBare; })) {
-      __ncStartCard = '<div class="chat-card" style="cursor:pointer;" onclick="__ncStartRelayChat(\'' + qBare + '\')"><div class="avatar-squircle" style="background:linear-gradient(135deg,#0d9488,#0284c7);">@</div><div style="min-width:0;"><div style="font-weight:750;font-size:14px;">Start chat with @' + escHtml(qBare) + '</div><div style="font-size:12px;color:var(--text-muted);">Looks them up on NextChat first — no chat is created for unknown usernames.</div></div></div>';
+      __ncStartCard = '<div class="chat-card" role="button" tabindex="0" style="cursor:pointer;pointer-events:auto;" onclick="__ncStartRelayChat(\'' + qBare + '\')"><div class="avatar-squircle" id="ncStartCardAvatar" style="background:linear-gradient(135deg,#0d9488,#0284c7);">' + escHtml(qBare.slice(0,2).toUpperCase()) + '</div><div style="min-width:0;"><div style="font-weight:750;font-size:14px;" id="ncStartCardName">Start chat with @' + escHtml(qBare) + '</div><div style="font-size:12px;color:var(--text-muted);">Looks them up on NextChat first — no chat is created for unknown usernames.</div></div></div>';
     }
   } catch (e) {}
+  if (__ncStartCard && typeof __ncResolveDisplayNames === "function") { try { __ncResolveDisplayNames([qBare]).then(function(){ var __dn63=(typeof __ncDisplayNameFor==="function")?__ncDisplayNameFor(qBare):""; var __ne63=document.getElementById("ncStartCardName"); var __ae63=document.getElementById("ncStartCardAvatar"); if(__dn63&&__dn63!=="@"+qBare){ if(__ne63)__ne63.textContent=__dn63+" (@"+qBare+")"; if(__ae63)__ae63.textContent=__dn63.trim().split(/\s+/).map(function(w){return w[0];}).join("").slice(0,2).toUpperCase(); } }).catch(function(){}); } catch(e){} } /* g63 peer avatar/name */
   var __ncRowHtml = function (c, idx) { /* v11.8.18 (CZ19g/026): row builder — long lists build+insert in chunks */
     var __ncReqHeader = "";
     if (c.unknown && !q && !__ncReqHeaderShown) { __ncReqHeaderShown = true; __ncReqHeader = '<div class="nc-requests-header" style="padding:14px 16px 6px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--text-muted);">Message requests</div>'; }
@@ -23933,7 +23948,7 @@ function renderMessages(animateId = null, animateDir = null) {
             ${__ncIsStarred(m.id) ? '<span title="Starred">★</span>' : ''}
             ${m.viewOnce && m.from === 'me' ? `<span>${m.viewOnceOpenedByPeer ? 'Opened' : 'View once'}</span>` : ''}
             ${m.expireAt ? `<span title="Disappears">⏱ ${__ncDisappearLabel(Math.max(0, Math.round((m.expireAt - Date.now()) / 1000)))}</span>` : ''}
-            <span>${escHtml(m.time)}</span>
+            <span>${escHtml((typeof __ncMsgTs==="function"&&__ncMsgTs(m))?__ncFmtClock(__ncMsgTs(m)):(m.time||""))}</span>
             ${m.from === 'me' ? tickHTML(m) : ''}${m.from === 'me' && m.groupDelivery ? __ncGroupDeliveryHtml(m) : ''}
           </div>
           ${m.from === 'me' && (m.status === 'not-sent' || m.status === 'local') ? '<div class="nc-retry-hint">' + (m.failCode === 'key-unverified' ? "Couldn't verify this contact's key — not sent. Tap to retry" : 'Not sent — tap to retry') + '</div>' : ''}
@@ -29165,7 +29180,7 @@ async function __ncSuSendSignupOtp(fromContinue) {
     __ncSuValidateDetails();
     return false;
   }
-  if (send && send.error === "rate_limited") { __ncSuToast("Too many codes sent — wait a little, then try again."); return false; }
+  if (send && send.error === "rate_limited") { var __ra63 = Math.max(1, Math.ceil(Number(send.retry_after_secs || send.retry_after) || 60)); var __rm63 = __ncSendCodeReason("rate_limited", __ra63); __ncSuToast(__rm63); if (msg) { msg.textContent = __rm63; msg.className = "field-status err"; } __ncSuStartOtpCooldown(btn); return false; } /* g63 */
   if (send && send.error === "provider_error") { __ncSuToast("The mail service couldn't send the code" + (send.detail ? " — " + send.detail : "") + ". Try again in a moment."); return false; }
   if (send && send.error === "invalid email address") { __ncSuToast("That email address was rejected — check it and try again."); return false; }
   /* v11.8.7: say the REAL reason, not the generic line. A failed send
@@ -29183,8 +29198,8 @@ async function __ncSuSendSignupOtp(fromContinue) {
 }
 function __ncSuStartOtpCooldown(btn) {
   clearInterval(__ncSuOtpTimer);
-  __ncSuOtpCooldown = 30;
-  if (btn) { btn.disabled = true; btn.textContent = "30s"; }
+  __ncSuOtpCooldown = 60; /* g63: match relay 60s cooldown */
+  if (btn) { btn.disabled = true; btn.textContent = "60s"; }
   __ncSuOtpTimer = setInterval(function () {
     __ncSuOtpCooldown--;
     if (__ncSuOtpCooldown <= 0) {
@@ -29309,6 +29324,7 @@ async function __ncSignupStartPhraseStep() {
   if (__ncSignupRestored && __ncSignupRestored.phrase && __ncSignupRestored.phrase.length === 24) {
     __ncSignupPhrase = __ncSignupRestored.phrase.slice();
   } else if (!__ncSignupPhrase || __ncSignupPhrase.length !== 24) {
+    if (window.__ncSuPhraseShown) { __ncSuToast("Your recovery phrase was already shown — it has not changed. Go back and re-read it."); return; } /* g63: never silently regenerate a shown phrase */
     __ncSignupPhrase = __ncGenPhrase();
   }
   await __ncStorePhrase(__ncSignupPhrase);
@@ -29393,6 +29409,7 @@ async function __ncSaveRecoveryPins() {
   __ncSignupRenderDone(true);
 }
 function __ncSuRenderPhraseGrid() {
+  if (__ncSignupPhrase && __ncSignupPhrase.length === 24) window.__ncSuPhraseShown = true; /* g63 freeze */
   const grid = document.getElementById("phraseGrid");
   if (!grid) return;
   grid.innerHTML = (__ncSignupPhrase || []).map(function (w, i) {
@@ -29758,7 +29775,7 @@ async function __ncSuSendSigninOtp() {
     return false;
   }
   if (send && send.error === "rate_limited") {
-    if (msg) { msg.textContent = "Too many codes sent — wait a little, then tap Resend."; msg.className = "field-status err"; }
+    if (msg) { msg.textContent = __ncSendCodeReason("rate_limited", send.retry_after_secs || send.retry_after); msg.className = "field-status err"; } /* g63 */
     return false;
   }
   if (send && send.error === "provider_error") {
@@ -30218,7 +30235,7 @@ const __ncSuI18N = {
   },
   es: {
     themeTitle:'Tema y Ambiente', welcomeTitle:'Bienvenido a NextChat', welcomeSub:'Tus chats se quedan en este dispositivo. Sin número de teléfono. Bóveda local cifrada.',
-    btnSignup:'Crear cuenta nueva', btnSignin:'Iniciar sesión', btnRestore:'Restaurar desde copia', btnLater:'Configurar después',
+    feat1Title:'Sin teléfono', feat1Sub:'Sin SIM', feat2Title:'Bóveda local', feat2Sub:'Solo en este dispositivo', feat3Title:'Clave de 24 palabras', feat3Sub:'Autocustodia', btnSignup:'Crear cuenta nueva', btnSignupSub:'Crea tu identidad local y clave de 24 palabras', btnSignin:'Iniciar sesión', btnSigninSub:'Desbloquea con PIN o frase de 24 palabras', btnRestore:'Restaurar desde copia', btnLater:'Configurar después',
     su1Title:'Tus datos', lblName:'Nombre', lblUser:'Usuario', lblEmail:'Correo electrónico', lblEmail2:'Confirmar correo',
     otpTitle:'Código de verificación', btnSendCode:'Enviar código', btnContinue:'Continuar',
     su2Title:'Crea tu PIN', btnCreatePin:'Crear PIN y continuar', su3Title:'Frase de recuperación (24 palabras)',
