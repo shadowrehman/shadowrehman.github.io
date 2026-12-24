@@ -37379,7 +37379,7 @@ async function __ncMomentDeleteCurrent() {
   var NC_CALL_KIND = "nc-call-v1";
   var NC_CALL_RING_MS = 45000;          /* invite unanswered -> no-answer (v11.8.18: 45s — signaling can be slow) */
   var NC_CALL_CONNECT_MS = 25000;       /* accepted but never connected -> failed (v11.8.18 BK: was 60s of dead air) */
-  var NC_CALL_POLL_MS = 5000;
+  var NC_CALL_POLL_MS = 2000; /* g64 */
   var NC_CALL_POLL_BATTERY_MS = 10000;
   var NC_CALL_SAS_EMOJIS = ["🦊","🌙","🛡️","⚡","🌊","🔥","🍀","⭐","🐬","🦁","🌸","🍎","🚀","🎵","💎","🌈","🐢","🦉","🍇","⚓","🎯","🌻","❄️","🔔","🦋","🌵","🍒","🎲","🗝️","🧲","🌺","🪐"];
   var NC_CALL_STUN = [
@@ -38204,8 +38204,8 @@ async function __ncMomentDeleteCurrent() {
     var aud = ncCallEl("callRemoteAudio");
     var wrap = ncCallEl("callRemoteWrap");
     var hasVideo = stream.getVideoTracks().length > 0;
-    if (vid) { try { vid.muted = true; vid.volume = 0; vid.srcObject = stream; } catch (e) {} } /* audio plays once, via #callRemoteAudio */
-    if (aud) { try { aud.srcObject = stream; } catch (e) {} }
+    if (vid) { try { vid.muted = true; vid.volume = 0; vid.srcObject = stream; var __vp=vid.play&&vid.play(); if(__vp&&__vp.catch)__vp.catch(function(){}); } catch (e) {} }
+    if (aud) { try { aud.muted = false; aud.volume = 1; aud.srcObject = stream; var __ap=aud.play&&aud.play(); if(__ap&&__ap.catch)__ap.catch(function(){ setTimeout(function(){ try{var p2=aud.play(); if(p2&&p2.catch)p2.catch(function(){});}catch(e){} },300); }); } catch (e) {} } /* g64: explicit play, autoplay alone left voice silent on Android */
     if (wrap) wrap.style.display = hasVideo ? "block" : "none";
     var cs = ncCallEl("callScreen");
     if (cs) cs.classList.toggle("video-live", !!hasVideo);
@@ -38536,6 +38536,8 @@ async function __ncMomentDeleteCurrent() {
     var ctx = new (window.AudioContext || window.webkitAudioContext)();
     var url = URL.createObjectURL(new Blob([NC_CLEAN_VOICE_SRC], { type: "application/javascript" }));
     try { await ctx.audioWorklet.addModule(url); } finally { try { URL.revokeObjectURL(url); } catch (e) {} }
+    try { if (ctx.state === "suspended") await ctx.resume(); } catch (e) {}
+    if (ctx.state !== "running") { try { ctx.close(); } catch (e) {} throw new Error("audio-context-suspended"); } /* g64: suspended ctx = silent processed track, fall back to raw mic */
     var src = ctx.createMediaStreamSource(new MediaStream([rawTrack]));
     var node = new AudioWorkletNode(ctx, "nc-clean-voice");
     var dest = ctx.createMediaStreamDestination();
@@ -39286,7 +39288,7 @@ async function __ncMomentDeleteCurrent() {
     if (__ncIcePolicy() === "relay" && !__ncHasTurn(servers)) { ncCallEnd("silent"); ncCallToast("Call relay unavailable — your IP stays hidden, so this call cannot start. Check your connection or allow direct calls in Settings."); return; }
     var pc = new RTCPeerConnection(__ncPcConfig(servers));
     c.pc = pc;
-    stream.getTracks().forEach(function (tr) { pc.addTrack(tr, stream); });
+    stream.getTracks().forEach(function (tr) { try{tr.enabled=true;}catch(e){} pc.addTrack(tr, stream); }); /* g64 */
     pc.onicecandidate = function (ev) {
       if (!ev.candidate) { try { ncCallFlushIceBatch(c, u, me); } catch (e) {} return; } /* v11.8.18 (CZ19d/228): end of gathering flushes the batch at once */
       if (ev.candidate) {
@@ -39299,7 +39301,7 @@ async function __ncMomentDeleteCurrent() {
       }
     };
     pc.ontrack = function (ev) {
-      if (ev.streams && ev.streams[0]) { c.remoteStream = ev.streams[0]; ncCallAttachRemote(ev.streams[0]); }
+      var __rs64=(ev.streams&&ev.streams[0])||(ev.track?new MediaStream([ev.track]):null); if(__rs64){ if(c.remoteStream&&c.remoteStream!==__rs64&&ev.track&&!c.remoteStream.getTracks().includes(ev.track)){try{c.remoteStream.addTrack(ev.track);}catch(e){c.remoteStream=__rs64;}} else c.remoteStream=__rs64; ncCallAttachRemote(c.remoteStream); } /* g64 streamless ontrack */
       /* v11.8.18 (AU): a remote track that ends mid-call (peer killed
          it) ends the call honestly after a grace window; a
          replacement track clears the flag. */
@@ -39661,7 +39663,7 @@ async function __ncMomentDeleteCurrent() {
     if (__ncIcePolicy() === "relay" && !__ncHasTurn(servers)) { ncCallEnd("silent"); ncCallToast("Call relay unavailable — your IP stays hidden, so this call cannot start. Check your connection or allow direct calls in Settings."); return; }
     var pc = new RTCPeerConnection(__ncPcConfig(servers));
     c.pc = pc;
-    stream.getTracks().forEach(function (tr) { pc.addTrack(tr, stream); });
+    stream.getTracks().forEach(function (tr) { try{tr.enabled=true;}catch(e){} pc.addTrack(tr, stream); }); /* g64 */
     pc.onicecandidate = function (ev) {
       if (!ev.candidate) { try { ncCallFlushIceBatch(c, u, me); } catch (e) {} return; } /* v11.8.18 (CZ19d/228): end of gathering flushes the batch at once */
       if (ev.candidate) {
@@ -39674,7 +39676,7 @@ async function __ncMomentDeleteCurrent() {
       }
     };
     pc.ontrack = function (ev) {
-      if (ev.streams && ev.streams[0]) { c.remoteStream = ev.streams[0]; ncCallAttachRemote(ev.streams[0]); }
+      var __rs64=(ev.streams&&ev.streams[0])||(ev.track?new MediaStream([ev.track]):null); if(__rs64){ if(c.remoteStream&&c.remoteStream!==__rs64&&ev.track&&!c.remoteStream.getTracks().includes(ev.track)){try{c.remoteStream.addTrack(ev.track);}catch(e){c.remoteStream=__rs64;}} else c.remoteStream=__rs64; ncCallAttachRemote(c.remoteStream); } /* g64 streamless ontrack */
       /* v11.8.18 (AU): a remote track that ends mid-call (peer killed
          it) ends the call honestly after a grace window; a
          replacement track clears the flag. */
@@ -39924,7 +39926,7 @@ async function __ncMomentDeleteCurrent() {
   async function __ncInboxCheck() {
     if (__ncInboxBusy) return;
     var now = Date.now();
-    if (now - __ncInboxLastAt < (document.hidden ? 5000 : 1000)) return; /* g62 latency P3: inbox row is the arrival wake for every sender; 5 s throttle quantized delivery to avg 2.5 s + 2 roundtrips */
+    if (now - __ncInboxLastAt < (document.hidden ? 5000 : 250)) return; /* g64: 250ms wake */ /* g62 latency P3: inbox row is the arrival wake for every sender; 5 s throttle quantized delivery to avg 2.5 s + 2 roundtrips */
     __ncInboxLastAt = now;
     if (!NEXTCHAT_SERVER_BASE) return;
     var me = null;
@@ -39946,6 +39948,7 @@ async function __ncMomentDeleteCurrent() {
          caller's discovery must not wait behind every earlier
          sender's full sync+ack. Per-peer sync coalescing bounds
          duplicate work; the per-sender ack rule is unchanged. */
+      __ncInboxBusy = false; /* g64: do not hold wake loop behind syncs */
       await Promise.all(senders.map(async function (__senderRow) {
         var u = String(__senderRow.username || "").toLowerCase();
         if (!u || u === String(userProfile.username || "").toLowerCase()) return;
@@ -40177,7 +40180,7 @@ async function __ncMomentDeleteCurrent() {
       })();
     } catch (e) {}
   };
-  function ncCallPollOnce() {
+  function ncCallPollOnce() { try { var __a64=(typeof getChats==="function"?getChats():[]).find(function(x){return x&&x.id===activeChatId&&x.isRelay&&x.username;}); if(__a64&&typeof window.__ncWsWake62==="function") window.__ncWsWake62(__a64.username); } catch(e) {} /* g64 */
     /* g62 latency P3: inbox discovery must not starve behind a busy
        sync (the active-chat long-poll held pollBusy for its whole
        wait, blocking new-message discovery for every other sender). */
@@ -41312,6 +41315,108 @@ window.__ncVaultChangePin = function () {
       ctl.click();
     }catch(e){}
   },false);
+})();
+</script>
+<style>
+/* ===== g64 owner fixes ===== */
+/* 1 chat anchor: few messages sit at BOTTOM like WhatsApp, not top */
+.chat-messages > .enc-pill:first-child{margin-top:auto}
+.chat-messages{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
+.msg-row{content-visibility:visible} /* g64: cv:auto broke scrollHeight -> sent msg appeared at top */
+/* 5 pic bubble: natural aspect, no weird fixed-height crop */
+.nc-media-visual{height:auto;max-height:340px}
+.nc-media-visual img.nc-media-render{height:auto;max-height:340px;object-fit:contain;background:rgba(0,0,0,.25)}
+.nc-media-bubble{max-width:min(78vw,300px)}
+/* 4 lag: instant tap, no delay/flash */
+*{ -webkit-tap-highlight-color:transparent }
+button,.btn,.pod-btn,.chip-btn,.chat-card,.msg-bubble{touch-action:manipulation}
+html.nc-lite *,html.nc-lite *::before,html.nc-lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+html.nc-lite .ambient-bg,html.nc-lite .orb{display:none!important}
+html.nc-lite .msg-bubble,html.nc-lite .chat-card,html.nc-lite .glass-chrome{box-shadow:none!important}
+/* fullscreen pic viewer */
+#ncFsViewer{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column}
+#ncFsViewer .nc-fs-top{display:flex;align-items:center;gap:10px;padding:12px;color:#fff;font-size:14px;font-weight:600}
+#ncFsViewer .nc-fs-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+#ncFsViewer img{max-width:100vw;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#ncFsViewer .nc-fs-btn{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;width:40px;height:40px;font-size:18px;cursor:pointer}
+#ncFsViewer .nc-fs-cap{color:#ddd;text-align:center;padding:10px 16px;font-size:13px}
+</style>
+<script>
+/* ===== g64 owner fixes layer ===== */
+(function(){
+"use strict";
+if(window.__NC_G64) return; window.__NC_G64=true;
+/* 4 lite mode on low mobiles */
+try{
+  var lite=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.connection&&navigator.connection.saveData);
+  if(lite) document.documentElement.classList.add("nc-lite");
+}catch(e){}
+/* 1 scroll: after every render, own/new message pinned to bottom.
+   renderMessages is global; wrap it. */
+try{
+  if(typeof renderMessages==="function"){
+    var _origRender=renderMessages;
+    renderMessages=function(animateId,animateDir){
+      var box=document.getElementById("chatMessages");
+      var near=!box||(box.scrollHeight-box.scrollTop-box.clientHeight<220);
+      var r=_origRender.apply(this,arguments);
+      if(box&&(animateDir==="me"||near)){
+        box.scrollTop=box.scrollHeight;
+        requestAnimationFrame(function(){box.scrollTop=box.scrollHeight;});
+        setTimeout(function(){box.scrollTop=box.scrollHeight;},80);
+      }
+      return r;
+    };
+  }
+}catch(e){}
+/* 5 fullscreen WhatsApp-like pic viewer (override modal gallery) */
+window.__ncFsClose=function(){var v=document.getElementById("ncFsViewer");if(v)v.remove();};
+window.__ncFsStep=function(d){var g=window.__ncGal;if(!g)return;g.pos=Math.max(0,Math.min(g.items.length-1,g.pos+d));g.zoom=1;window.__ncFsRender();};
+window.__ncFsRender=function(){
+  var g=window.__ncGal;if(!g||!g.items.length)return;
+  var item=g.items[g.pos];
+  var old=document.getElementById("ncFsViewer");if(old)old.remove();
+  var v=document.createElement("div");v.id="ncFsViewer";
+  v.innerHTML='<div class="nc-fs-top"><button class="nc-fs-btn" onclick="__ncFsClose()" aria-label="Back">‹</button><span>'+(g.pos+1)+" / "+g.items.length+'</span><span style="flex:1"></span>'+
+    '<button class="nc-fs-btn" onclick="__ncFsStep(-1)" aria-label="Previous">‹</button><button class="nc-fs-btn" onclick="__ncFsStep(1)" aria-label="Next">›</button></div>'+
+    '<div class="nc-fs-stage" id="ncFsStage"><img id="ncFsImg" src="'+item.url+'" alt="Photo"></div>'+
+    (item.caption?'<div class="nc-fs-cap"></div>':"");
+  document.body.appendChild(v);
+  if(item.caption)v.querySelector(".nc-fs-cap").textContent=item.caption;
+  var img=v.querySelector("#ncFsImg"),stage=v.querySelector("#ncFsStage");
+  var scale=1,tx=0,ty=0,lastTap=0,startX=0,startDist=0,startScale=1,panning=false,px=0,py=0;
+  function apply(){img.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";}
+  stage.addEventListener("touchstart",function(e){
+    if(e.touches.length===2){startDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);startScale=scale;}
+    else if(e.touches.length===1){startX=e.touches[0].clientX;px=e.touches[0].clientX-tx;py=e.touches[0].clientY-ty;panning=scale>1;
+      var now=Date.now();if(now-lastTap<300){scale=scale>1?1:2.5;tx=ty=0;apply();}lastTap=now;}
+  },{passive:true});
+  stage.addEventListener("touchmove",function(e){
+    if(e.touches.length===2&&startDist){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(1,Math.min(4,startScale*d/startDist));apply();}
+    else if(panning&&e.touches.length===1){tx=e.touches[0].clientX-px;ty=e.touches[0].clientY-py;apply();}
+  },{passive:true});
+  stage.addEventListener("touchend",function(e){
+    if(scale===1&&e.changedTouches.length===1){var dx=e.changedTouches[0].clientX-startX;if(dx<-60)window.__ncFsStep(1);else if(dx>60)window.__ncFsStep(-1);}
+    panning=false;
+  },{passive:true});
+  v.addEventListener("click",function(e){if(e.target===stage&&scale===1)window.__ncFsClose();});
+};
+try{
+  var _origOpen=openMediaViewer;
+  openMediaViewer=function(msgId,idx){
+    var chat=(typeof getChats==="function")?getChats().find(function(c){return c.id===activeChatId;}):null;
+    var m=chat&&chat.messages.find(function(x){return x.id===msgId;});
+    if(!m||m.viewOnce&&m.from!=="me"||m.livePhoto)return _origOpen(msgId,idx);
+    idx=idx||0;
+    var gal=(typeof window.__ncMediaGallery==="function")?window.__ncMediaGallery(chat):[];
+    var pos=gal.findIndex(function(g){return g.msgId===msgId&&g.idx===idx;});
+    if(pos<0)pos=gal.findIndex(function(g){return g.msgId===msgId;});
+    if(pos<0||!gal.length)return _origOpen(msgId,idx);
+    window.__ncGal={items:gal,pos:pos,zoom:1};
+    window.__ncFsRender();
+  };
+}catch(e){}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")window.__ncFsClose();});
 })();
 </script>
 </body>
