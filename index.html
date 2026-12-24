@@ -34,7 +34,7 @@ document.documentElement.classList.add("nc-boot-pending");})();
 <style>
   /* ==========================================================================
      NEXTCHAT — SPATIAL LIQUID GLASS DESIGN SYSTEM (ZERO-LAG 60FPS EDITION)
-     Default Theme: White Light | Default Motion: High
+     Default Theme: White Light | Default Motion: Smooth (Lite)
      GPU-only compositing (transform/opacity), isolated glass chrome, zero blink
      ========================================================================== */
   :root {
@@ -5245,7 +5245,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
         </div>
         <button class="btn btn-primary btn-block ripple-host" onclick="runSecurityCheck()" data-i18n="runDiag">Run Security Diagnostics</button>
         <div id="diagResult" class="code-card" style="display:none;margin-top:10px;"></div>
-        <div class="code-card" id="liveFpsRow" style="margin-top:10px;"><span class="live-pill">LIVE</span> Performance: <strong id="liveFpsVal">measuring…</strong> • <span id="liveFpsMotion">Motion: High</span><br><span id="liveLagVal" style="font-size:11px;color:var(--text-muted);">Lag: measuring…</span><br><span style="font-size:11px;color:var(--text-muted);">Measured live on your phone with requestAnimationFrame. If FPS drops, animations step down on their own — no pop-up, ever.</span></div>
+        <div class="code-card" id="liveFpsRow" style="margin-top:10px;"><span class="live-pill">LIVE</span> Performance: <strong id="liveFpsVal">measuring…</strong> • <span id="liveFpsMotion">Motion: Smooth (Lite)</span><br><span id="liveLagVal" style="font-size:11px;color:var(--text-muted);">Lag: measuring…</span><br><span style="font-size:11px;color:var(--text-muted);">Measured live on your phone with requestAnimationFrame. If FPS drops, animations step down on their own — no pop-up, ever.</span></div>
       </div>
 
       <div class="glass-panel" style="margin-top:12px;">
@@ -5270,7 +5270,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
       </div>
       <div class="guide-card">
         <h4 data-i18n="guide3T">3. Smart Adaptive Performance</h4>
-        <p data-i18n="guide3B">Animations stay on High by default. NextChat measures your phone’s real FPS live, all the time — if it drops, animations step down quietly on their own. No pop-up, ever.</p>
+        <p data-i18n="guide3B">Animations stay pretty and smooth. NextChat starts in Lite smooth mode, measures FPS live, and keeps heavy blur off so low phones stay fast.</p>
       </div>
       <div class="guide-card">
         <h4 data-i18n="guide4T">4. Real Battery Saver Mode</h4>
@@ -6024,7 +6024,7 @@ window.__ncwApplyTheme=applyTheme;window.__ncwApplyLang=applyLang;window.__ncwSy
 <script>
 /* ==========================================================================
    NEXTCHAT v5.3 CORE ENGINE
-   - Default Theme: White Light | Default Motion: High
+   - Default Theme: White Light | Default Motion: Smooth (Lite)
    - Real Live FPS Monitor (silent auto step-down, no pop-ups ever)
    - Real Battery Saver (OLED Dark + Medium Motion + Paused Orbs/Blur/Sparks + Restore)
    - 100% Custom Animated Liquid Glass Picker Cards (Zero Native <select>)
@@ -32531,7 +32531,7 @@ I18N.en = Object.assign(I18N.en, {
   "guide2T": "2. Private Chats",
   "guide2B": "Messages go through the NextChat relay. With App Lock on, all chats are encrypted with AES-256-GCM using a key derived from your PIN.",
   "guide3T": "3. Smart Adaptive Performance",
-  "guide3B": "Animations stay on High by default. NextChat measures your phone\u2019s real FPS live, all the time \u2014 if it drops, animations step down quietly on their own. No pop-up, ever.",
+  "guide3B": "Animations stay pretty and smooth. NextChat starts in Lite smooth mode, measures FPS live, and keeps heavy blur off so low phones stay fast.",
   "guide4T": "4. Real Battery Saver Mode",
   "guide4B": "Turning on Battery Saver automatically switches NextChat to OLED-friendly Dark Mode, sets animations to smooth Medium, pauses drifting orbs, disables heavy glass blur, and turns off extra sparks/ripples to genuinely save battery.",
   "guide5T": "5. Disappearing Timer & Memory-Only Mode",
@@ -41468,6 +41468,37 @@ function guard(){try{var scr=document.getElementById("signupScreen");if(!scr||sc
 document.addEventListener("DOMContentLoaded",guard);setTimeout(guard,300);setTimeout(guard,1200);
 /* Ghost/read-receipts UI sync on load */
 setTimeout(function(){try{var g=!!(typeof getExtras==="function"&&getExtras().ghost);var rr=document.getElementById("optReadReceipts");if(rr&&g){rr.checked=false;rr.disabled=true;}}catch(e){}},800);
+})();
+</script>
+
+<style id="nc-g66-style">
+/* g66 lag-free: animation full, blur heavy off */
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.msg-row,.chat-item{content-visibility:auto;contain-intrinsic-size:auto 72px}
+#callScreen .call-dock{position:sticky;bottom:0;z-index:5}
+#ncG66CallState{position:sticky;top:8px;z-index:6;text-align:center;font-weight:800;padding:8px}
+</style>
+<script id="nc-g66">
+(function(){
+"use strict";
+var ACK={QUEUED:0,SENT_TO_SERVER:1,DELIVERED_TO_DEVICE:2,READ:3};
+var acks=new Map(), outbox=new Map(), sessions=new Map(), inflight=new Map();
+function backoff(n){return Math.min(30000,500*Math.pow(2,Math.min(n,6)))+Math.floor(Math.random()*250)}
+window.__ncG66={
+ ackStates:ACK,
+ ack:function(id,state,serverSeq){ if(!id||!(state in ACK)) return false; var cur=acks.get(id); if(cur&&ACK[state]<ACK[cur.state]) return false; if(cur&&cur.serverSeq!=null&&serverSeq!=null&&cur.serverSeq!==serverSeq) return false; acks.set(id,{state:state,serverSeq:serverSeq!=null?serverSeq:(cur?cur.serverSeq:null),at:Date.now()}); return true; },
+ ackState:function(id){var a=acks.get(id);return a?a.state:null},
+ enqueue:function(id,conv,fingerprint){ if(!id||!fingerprint) return false; var cur=outbox.get(id); if(cur&&cur.fingerprint!==fingerprint) return false; if(!cur) outbox.set(id,{id:id,conv:conv||"",fingerprint:fingerprint,attempts:0,nextAt:0,at:Date.now()}); return true; },
+ retryDelay:function(id){var o=outbox.get(id); if(!o) return 0; o.attempts++; o.nextAt=Date.now()+backoff(o.attempts); return o.nextAt-Date.now();},
+ done:function(id){outbox.delete(id)},
+ pending:function(){return Array.from(outbox.values()).sort(function(a,b){return a.at-b.at})},
+ session:function(key,loader,ttl){ var now=Date.now(), cur=sessions.get(key); if(cur&&cur.exp>now) return Promise.resolve(cur.value); if(inflight.has(key)) return inflight.get(key); var p=Promise.resolve().then(loader).then(function(v){sessions.set(key,{value:v,exp:Date.now()+(ttl||300000)});inflight.delete(key);return v},function(e){inflight.delete(key);throw e}); inflight.set(key,p); return p; },
+ prewarm:function(key,loader){ try{this.session(key,loader)}catch(e){} },
+ callState:function(state){ var el=document.getElementById('ncG66CallState'); if(!el){var cs=document.getElementById('callScreen'); if(!cs) return; el=document.createElement('div'); el.id='ncG66CallState'; el.setAttribute('aria-live','polite'); cs.prepend(el);} var labels={dialing:'Calling…',ringing:'Ringing…',connecting:'Connecting…',connected:'Connected',ended:'Call ended',blocked:'Call blocked'}; el.textContent=labels[state]||state; }
+};
+document.documentElement.classList.add('nc-lite-smooth');
+var m=document.getElementById('liveFpsMotion'); if(m) m.textContent='Motion: Smooth (Lite)';
+window.addEventListener('online',function(){document.dispatchEvent(new CustomEvent('nc:g66-online',{detail:window.__ncG66.pending()}))});
 })();
 </script>
 </body>
