@@ -3258,7 +3258,8 @@ img.nc-media-render { cursor:pointer; }
   margin-top: 4px;
   color: var(--text-muted);
 }
-#signupScreen .field-status.ok { color: var(--emerald); }
+#signupScreen .field-status.ok { color: #059669 !important; } /* g65 */
+#signupScreen input.valid{border-color:#059669!important;box-shadow:0 0 0 3px rgba(5,150,105,.18)!important}
 #signupScreen .field-status.err { color: var(--crimson); }
 #signupScreen .otp-card, #modalBackdrop .otp-card {
   border-radius: 18px;
@@ -15064,7 +15065,7 @@ function __ncGroupOpenCreate() {
       return `<label class="setting-row" style="cursor:pointer;"><input type="checkbox" class="__ncGroupPick" value="${(typeof __ncEscAttr === "function" ? __ncEscAttr(u) : u)}" style="margin-right:10px;" /><span style="font-size:13.5px;font-weight:750;">${esc(c.name)}</span><span style="font-size:11.5px;color:var(--text-muted);margin-left:6px;">${esc(c.handle)}</span></label>`;
     }).join("");
     openModal("Create a secure group", `
-      <div style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">Pick members from your contacts and give the group a name if you like — you can change it later in Group info. Pick members from your contacts. You can change the name and photo later in Group info.</div>
+      <div style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">Pick members from your contacts and give the group a name if you like. You can change the name and photo later in Group info. in Group info.</div>
       <input class="glass-input" id="ncGroupNameNew" maxlength="60" placeholder="Group name (optional)" style="margin-top:10px;" />
       <div style="margin-top:10px;max-height:300px;overflow:auto;">${rows || `<div class="empty-state">No contacts yet — start a 1:1 chat first.</div>`}</div>
       <button class="btn btn-primary btn-block ripple-host" style="margin-top:14px;" onclick="__ncGroupCreateFromModal()">Create group</button>`);
@@ -16493,6 +16494,7 @@ function __ncRetryOneSafe(id) {
   else if (typeof toast === "function") toast("Retry is unavailable in this build");
 }
 function setReadReceipts(v) {
+  try{if((getExtras()||{}).ghost && v){toast("Ghost Mode is on — read receipts stay off until you turn Ghost Mode off"); var __rr2=document.getElementById("optReadReceipts"); if(__rr2)__rr2.checked=false; return;}}catch(e){} /* g65 */
   setExtras({ readReceipts: !!v });
   try { renderMessages(); } catch (e) {}
   toast(v ? "Read receipts on" : "Read receipts off — contacts won't see when you read their messages");
@@ -31176,7 +31178,10 @@ async function __ncSignupConfirmPhrase() {
        regenerated — the user goes back to step 3 and re-reads it.
        NOTE: re-render FIRST — it clears the error line — then set it. */
     __ncSignupBadAttempt();
-    __ncSignupRenderConfirm();
+    /* g65: keep SAME positions/options on wrong answer — regenerating positions confused users and looked like phrase changed */
+    __ncSuConfirmPicks = {};
+    document.querySelectorAll('#verifyInputsWrap .chip-btn.selected').forEach(function(b){b.classList.remove('selected');});
+    var __cb65=document.getElementById('suConfirmBtn'); if(__cb65) __cb65.disabled=true;
     const err = document.getElementById("suVerifyMsg");
     if (err) err.textContent = "Those words don't match — check your written copy and try again.";
     return;
@@ -34229,7 +34234,7 @@ async function publishMoment() {
   setExtras({ momentAudience: audience });
   saveV3StateSoon(); closeModal(); renderMomentsStrip();
   const recipients = __ncMomentRecipients(audience);
-  if (!recipients.length) { toast(audience === "nobody" ? "Moment saved on this device only (Nobody)" : "Moment saved — no contacts to send it to yet"); return; }
+  if (!recipients.length) { toast(audience === "nobody" ? "Moment posted — visible only to you (Nobody)" : "Moment posted — add contacts to share it with them"); return; }
   let sent = 0;
   for (const u of recipients) {
     try {
@@ -35012,7 +35017,8 @@ function setDnd(on) { setExtras({ dnd: on }); toast(on ? "Do Not Disturb ON" : "
 
 /* ---------- Ghost Mode (B12) ---------- */
 function setGhostMode(on) {
-  setExtras({ ghost: on });
+  setExtras(on ? { ghost: on, readReceipts: false } : { ghost: on }); /* g65 conflict fix */
+  try{var __rr=document.getElementById("optReadReceipts"); if(__rr){__rr.checked=!on && (typeof __ncReadReceiptsOn==="function"?__ncReadReceiptsOn():true); __rr.disabled=!!on; __rr.title=on?"Read receipts are off while Ghost Mode is on":"";}}catch(e){}
   /* v11.8.18 (OF): global Ghost off must actually end global
      Ghost. Chats stamped ghost by the global migration (not by
      the per-chat picker) return to standard, and pending read
@@ -40704,7 +40710,7 @@ publishPost = async function () {
       if (res && res.status === "sent") sent++;
     } catch (e) {}
   }
-  toast(sent ? ("Shared with " + sent + " contact" + (sent === 1 ? "" : "s") + " in Spaces") : "Saved on this device — sharing failed, contacts will not see it");
+  toast(sent ? ("Posted to Spaces — shared with " + sent + " contact" + (sent === 1 ? "" : "s")) : "Space post could not be shared — contacts will not see it yet, try again");
 };
 var __likePostBtnOrig = (typeof likePostBtn === "function") ? likePostBtn : null;
 likePostBtn = function (id) {
@@ -41417,6 +41423,51 @@ try{
   };
 }catch(e){}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")window.__ncFsClose();});
+})();
+</script>
+
+<style>
+/* ===== g65 human-test fixes ===== */
+/* PERF: kill expensive paint by default on all devices (FPS 1-9) */
+.ambient-bg,.orb,#auroraCanvas,#particleCanvas{display:none!important}
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card-enter,.stagger,.rise,.tab-pane,.su-step.active{animation-duration:.12s!important;animation-delay:0ms!important}
+.msg-row.me.anim-launch .msg-bubble,.msg-row.them.anim-receive .msg-bubble{animation:none!important}
+.nc-aura-thumb,.nc-aura-img,.nc-collage-pulse,.typing-orb,.sonar-ring,.wave-bars span{animation-duration:2.4s!important}
+html.nc-lite *,html.nc-lite *::before,html.nc-lite *::after{animation:none!important;transition:none!important;box-shadow:none!important}
+/* signup blank panel: stagger/rise must never leave panel invisible */
+#signupScreen .screen.active .stagger,#signupScreen .screen.active .rise,#signupScreen .su-step.active{opacity:1!important;transform:none!important;visibility:visible!important}
+#signupScreen .portal-wrap,#signupScreen .shell-col{min-height:0}
+/* desktop: wider list, names/avatar/Ghost not clipped */
+@media(min-width:768px){
+ :root{--nc-list-w:340px}
+ .topbar .profile-name,.topbar .user-name,#topName,.chat-card .chat-name,.chat-card .name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+ .ghost-badge{white-space:nowrap;flex:0 0 auto}
+ .chat-card .avatar,.topbar .avatar{flex:0 0 auto;overflow:hidden}
+ .chat-card{min-width:0}.chat-card .chat-meta{min-width:0;flex:1}
+}
+@media(min-width:1024px){:root{--nc-list-w:400px}}
+</style>
+<script>
+/* ===== g65 layer ===== */
+(function(){"use strict";if(window.__NC_G65)return;window.__NC_G65=true;
+/* perf profile: lite unless strong desktop */
+try{var strong=(navigator.hardwareConcurrency>=8)&&(!navigator.deviceMemory||navigator.deviceMemory>=8)&&window.innerWidth>=1024;
+ if(!strong)document.documentElement.classList.add("nc-lite");
+ document.documentElement.setAttribute("data-anim",strong?"balanced":"low");
+ document.documentElement.setAttribute("data-orbs","off");document.documentElement.setAttribute("data-sparks","off");document.documentElement.setAttribute("data-ripples","off");
+ /* stop signup canvas loops */
+ if(typeof __ncSuAuroraStop==="function")try{__ncSuAuroraStop();}catch(e){}
+}catch(e){}
+/* signup blank guard: if no active screen/step visible, activate first */
+function guard(){try{var scr=document.getElementById("signupScreen");if(!scr||scr.offsetParent===null&&getComputedStyle(scr).display==="none")return;
+ var act=scr.querySelector(".screen.active,.su-step.active");
+ if(!act){var f=scr.querySelector(".screen,.su-step");if(f)f.classList.add("active");}
+ else if(act.getBoundingClientRect().height<40){act.style.opacity="1";act.style.visibility="visible";}
+}catch(e){}}
+document.addEventListener("DOMContentLoaded",guard);setTimeout(guard,300);setTimeout(guard,1200);
+/* Ghost/read-receipts UI sync on load */
+setTimeout(function(){try{var g=!!(typeof getExtras==="function"&&getExtras().ghost);var rr=document.getElementById("optReadReceipts");if(rr&&g){rr.checked=false;rr.disabled=true;}}catch(e){}},800);
 })();
 </script>
 </body>
